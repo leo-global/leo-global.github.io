@@ -1,0 +1,438 @@
+HTML
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEO | Leadership Enhancement Organization</title>
+  <meta name="description" content="Global Servant Leadership Think Tank & Bespoke Executive Training Network." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1E293B',
+              900: '#0F172A',
+              950: '#090D16',
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#D97706',
+              600: '#B45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-navy-900">
+
+  <!-- Navigation -->
+  <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-lg bg-navy-900 flex items-center justify-center text-amber-400 font-serif font-bold text-xl shadow-sm">
+            L
+          </div>
+          <div>
+            <span class="block font-serif font-bold text-xl tracking-tight text-navy-900 leading-none">LEO</span>
+            <span class="block text-[11px] font-medium tracking-widest uppercase text-slate-500 mt-1">Leadership Enhancement Org</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+          <a href="#vision" class="hover:text-navy-900 transition">Vision & Approach</a>
+          <a href="#programs" class="hover:text-navy-900 transition">Bespoke Programs</a>
+          <a href="#experts" class="hover:text-navy-900 transition">Advisory Network</a>
+          <a href="#contact" class="hover:text-navy-900 transition">Partner With Us</a>
+        </nav>
+
+        <!-- CTA Button -->
+        <div class="hidden md:flex">
+          <a href="#contact" class="px-5 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-medium hover:bg-navy-800 transition shadow-sm">
+            Request Consultation
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 bg-navy-950 text-white overflow-hidden">
+    <!-- Subtle Decorative Background -->
+    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#D97706_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-8">
+        Global Think Tank & Customized Leadership Network
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+        Cultivating Values-Driven Leaders &amp; <span class="text-amber-400 italic">Intergenerational Legacy</span>
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
+        We bridge rigorous academic research in Servant Leadership 2.0 with seasoned C-suite executive practice—curating bespoke advisory teams for forward-thinking enterprises and universities.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#contact" class="px-8 py-4 rounded-lg bg-amber-500 text-navy-950 font-semibold text-base hover:bg-amber-400 transition shadow-lg shadow-amber-500/20">
+          Design Your Bespoke Program
+        </a>
+        <a href="#experts" class="px-8 py-4 rounded-lg border border-slate-700 bg-navy-900/60 text-white font-medium text-base hover:bg-navy-800 transition">
+          Meet Our Advisory Network
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Metrics / Credibility Bar -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-slate-200">
+        <div class="pt-4 md:pt-0">
+          <div class="font-serif text-3xl font-bold text-navy-900">Servant Leadership 2.0</div>
+          <p class="text-sm text-slate-500 mt-1">Evidence-based frameworks grounded in top-ranked academic publications</p>
+        </div>
+        <div class="pt-4 md:pt-0">
+          <div class="font-serif text-3xl font-bold text-navy-900">Curated Think Tank</div>
+          <p class="text-sm text-slate-500 mt-1">Global scholars &amp; Fortune 500 executives tailored to your exact mandate</p>
+        </div>
+        <div class="pt-4 md:pt-0">
+          <div class="font-serif text-3xl font-bold text-navy-900">Single-Point Precision</div>
+          <p class="text-sm text-slate-500 mt-1">Seamless end-to-end program architecture without directory friction</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Approach -->
+  <section id="vision" class="py-20 lg:py-28 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
+        <div class="lg:col-span-6">
+          <span class="text-xs font-bold tracking-widest uppercase text-amber-600">Our Philosophy</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2 leading-snug">
+            Beyond Off-the-Shelf Training: Purpose-Built Leadership Architecture
+          </h2>
+          <p class="mt-5 text-slate-600 leading-relaxed">
+            Modern organizations face complex transitions—from multi-generational workforce alignment to ethical governance in an AI-accelerated era. Generic workshops fail because they ignore institutional context.
+          </p>
+          <p class="mt-4 text-slate-600 leading-relaxed">
+            At <strong>Leadership Enhancement Organization (LEO)</strong>, we operate as a specialized boutique think tank. Rather than offering a passive directory of speakers, we diagnose your organizational needs first, then assemble the exact cross-disciplinary team of scholars and senior practitioners to deliver measurable transformation.
+          </p>
+        </div>
+
+        <div class="mt-12 lg:mt-0 lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-4">01</div>
+            <h3 class="font-bold text-navy-900 text-lg">Scholar-Practitioner Synergy</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Every engagement pairs peer-reviewed leadership science with hard-won C-suite operational wisdom.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-4">02</div>
+            <h3 class="font-bold text-navy-900 text-lg">Intergenerational Legacy</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Equipping founders, senior executives, and emerging leaders to transfer values, culture, and strategic vision.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-4">03</div>
+            <h3 class="font-bold text-navy-900 text-lg">Cross-Cultural Fluency</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Bridging Eastern and Western management philosophies for multinational enterprises and global academic institutions.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-4">04</div>
+            <h3 class="font-bold text-navy-900 text-lg">Dedicated Curation</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              One dedicated lead architect coordinates curriculum design, faculty matching, and outcome evaluation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Bespoke Programs -->
+  <section id="programs" class="py-20 lg:py-28 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs font-bold tracking-widest uppercase text-amber-600">Core Solutions</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+          Tailored Executive &amp; Academic Programs
+        </h2>
+        <p class="mt-4 text-slate-600">
+          Delivered via executive retreats, university seminars, boardroom advisory, or multi-module cohort workshops.
+        </p>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Program 1 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-8 flex flex-col justify-between hover:border-amber-400 transition">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-md bg-navy-900 text-white text-xs font-medium">Corporate Track</span>
+            <h3 class="font-serif text-2xl font-bold text-navy-900 mt-4">Servant Leadership 2.0 for Modern Enterprises</h3>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Transform hierarchical management into high-trust, empowerment-driven teams that sustain long-term innovation and employee retention.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start"><span class="text-amber-600 mr-2">✓</span> Executive diagnostic &amp; culture audit</li>
+              <li class="flex items-start"><span class="text-amber-600 mr-2">✓</span> Psychological safety &amp; ethical decision-making</li>
+              <li class="flex items-start"><span class="text-amber-600 mr-2">✓</span> C-suite &amp; mid-level manager alignment</li>
+            </ul>
+          </div>
+          <a href="#contact" class="mt-8 inline-block text-sm font-semibold text-amber-700 hover:text-amber-600">
+            Inquire about Corporate Track &rarr;
+          </a>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-8 flex flex-col justify-between hover:border-amber-400 transition">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-md bg-amber-600 text-white text-xs font-medium">Legacy &amp; Succession</span>
+            <h3 class="font-serif text-2xl font-bold text-navy-900 mt-4">Intergenerational Legacy &amp; Governance</h3>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Structured advisory for family enterprises, founders, and boards navigating leadership succession and core value preservation across generations.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start"><span class="text-amber-600 mr-2">✓</span> Next-generation leader readiness coaching</li>
+              <li class="flex items-start"><span class="text-amber-600 mr-2">✓</span> Institutional memory &amp; values codification</li>
+              <li class="flex items-start"><span class="text-amber-600 mr-2">✓</span> Cross-generational boardroom facilitation</li>
+            </ul>
+          </div>
+          <a href="#contact" class="mt-8 inline-block text-sm font-semibold text-amber-700 hover:text-amber-600">
+            Inquire about Legacy Advisory &rarr;
+          </a>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-8 flex flex-col justify-between hover:border-amber-400 transition">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-md bg-navy-900 text-white text-xs font-medium">Academic &amp; Global</span>
+            <h3 class="font-serif text-2xl font-bold text-navy-900 mt-4">University Seminars &amp; Global Dialogues</h3>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Co-hosted symposiums, guest lectures, and research-to-practice fellowships connecting business schools with international industry leaders.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start"><span class="text-amber-600 mr-2">✓</span> Keynote lectures &amp; executive MBA modules</li>
+              <li class="flex items-start"><span class="text-amber-600 mr-2">✓</span> Collaborative case study development</li>
+              <li class="flex items-start"><span class="text-amber-600 mr-2">✓</span> Cross-border leadership immersions</li>
+            </ul>
+          </div>
+          <a href="#contact" class="mt-8 inline-block text-sm font-semibold text-amber-700 hover:text-amber-600">
+            Inquire about Academic Partnerships &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advisory Network / Experts Showcase -->
+  <section id="experts" class="py-20 lg:py-28 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-amber-600">Global Think Tank</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+            Curated Advisory Network
+          </h2>
+          <p class="mt-3 text-slate-600 max-w-2xl">
+            Our fellows bring decades of leadership scholarship and global corporate stewardship. Specific faculty teams are assembled confidentially upon client consultation.
+          </p>
+        </div>
+        <a href="#contact" class="mt-4 md:mt-0 text-sm font-semibold text-navy-900 underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-amber-700">
+          Apply to Join as a Fellow &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Founder / Lead Architect Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm">
+          <div class="flex items-center space-x-4">
+            <div class="w-14 h-14 rounded-full bg-navy-900 text-amber-400 flex items-center justify-center font-serif font-bold text-xl">
+              JG
+            </div>
+            <div>
+              <h3 class="font-bold text-navy-900 text-lg">Jenny Guan (Zhiyun Guan)</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Founder &amp; Lead Architect</p>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+            Leadership researcher and curator specializing in Servant Leadership 2.0, values-based governance, and intergenerational legacy preservation. Author of top-ranked leadership scholarship.
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">Servant Leadership 2.0</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">Legacy Strategy</span>
+          </div>
+        </div>
+
+        <!-- Senior Corporate Fellow Card (Placeholder for Confirmed Executive Partner) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm">
+          <div class="flex items-center space-x-4">
+            <div class="w-14 h-14 rounded-full bg-slate-800 text-white flex items-center justify-center font-serif font-bold text-xl">
+              EX
+            </div>
+            <div>
+              <h3 class="font-bold text-navy-900 text-lg">Senior Corporate Fellow</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Global Enterprise Leadership</p>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+            Former senior leadership executive at a Fortune Global 500 technology enterprise, advising on organizational transformation, global talent cultivation, and operational excellence.
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">Corporate Transformation</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">Global HR Strategy</span>
+          </div>
+        </div>
+
+        <!-- Academic Fellow Card (Placeholder for Scholarly Network) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm">
+          <div class="flex items-center space-x-4">
+            <div class="w-14 h-14 rounded-full bg-slate-800 text-white flex items-center justify-center font-serif font-bold text-xl">
+              AF
+            </div>
+            <div>
+              <h3 class="font-bold text-navy-900 text-lg">Distinguished Academic Fellows</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">International Faculty Network</p>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+            A curated roster of chaired professors and researchers across North America, Europe, and Asia specializing in organizational behavior, ethics, and executive education.
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">Organizational Ethics</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">Executive Pedagogy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bespoke Consultation Form -->
+  <section id="contact" class="py-20 lg:py-28 bg-navy-950 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="text-xs font-bold tracking-widest uppercase text-amber-400">Initiate a Dialogue</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">
+          Design Your Organization’s Leadership Engagement
+        </h2>
+        <p class="mt-4 text-slate-300 max-w-2xl mx-auto">
+          Share your objectives below. Our lead architect will review your inquiry and propose a tailored faculty team and curriculum outline within 48 hours.
+        </p>
+      </div>
+
+      <!-- Interactive Form (Uses mailto fallback so it works 100% statically on GitHub Pages without backend) -->
+      <form id="consultationForm" class="mt-12 bg-navy-900/90 border border-slate-800 rounded-2xl p-8 sm:p-10 shadow-xl space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Full Name *</label>
+            <input type="text" id="name" required placeholder="Dr. / Mr. / Ms. Jane Doe"
+              class="w-full px-4 py-3 rounded-lg bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Institutional Email *</label>
+            <input type="email" id="email" required placeholder="name@organization.com"
+              class="w-full px-4 py-3 rounded-lg bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="org" class="block text-sm font-medium text-slate-300 mb-2">Organization / University *</label>
+            <input type="text" id="org" required placeholder="Company or Institution Name"
+              class="w-full px-4 py-3 rounded-lg bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label for="type" class="block text-sm font-medium text-slate-300 mb-2">Engagement Type</label>
+            <select id="type"
+              class="w-full px-4 py-3 rounded-lg bg-navy-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400">
+              <option value="Corporate Leadership Training">Corporate Executive Training</option>
+              <option value="Intergenerational Legacy Advisory">Intergenerational Legacy &amp; Succession</option>
+              <option value="University Symposium / Lecture">University Seminar / Keynote</option>
+              <option value="Advisory Fellow Inquiry">Join as Advisory Network Fellow</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Program Objectives &amp; Context *</label>
+          <textarea id="message" rows="4" required placeholder="Briefly describe your audience, key leadership challenges, or desired timeline..."
+            class="w-full px-4 py-3 rounded-lg bg-navy-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit"
+            class="w-full py-4 rounded-lg bg-amber-500 text-navy-950 font-bold text-base hover:bg-amber-400 transition shadow-lg shadow-amber-500/20">
+            Submit Consultation Request
+          </button>
+          <p id="formFeedback" class="hidden mt-4 text-center text-sm text-amber-300"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 border-t border-slate-800/80 text-slate-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="text-center sm:text-left">
+        <span class="font-serif font-bold text-white text-lg">Leadership Enhancement Organization (LEO)</span>
+        <p class="text-xs text-slate-500 mt-1">Global Think Tank for Servant Leadership 2.0 &amp; Intergenerational Legacy.</p>
+      </div>
+      <div class="text-xs text-slate-500">
+        &copy; <span id="year"></span> Leadership Enhancement Organization. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Auto-update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Handle static form submission via email client
+    document.getElementById('consultationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const org = document.getElementById('org').value;
+      const type = document.getElementById('type').value;
+      consCode
+Issues
+Pull requests
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+Settings
+t message = document.getElementById('message').value;
+
+      // Replace 'contact@leo-global.org' below with your actual preferred contact email address
+      const recipientEmail = 'jennyguan765@gmail.com';
+      const subject = encodeURIComponent(`[LEO Inquiry] ${type} - ${org}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nOrganization: ${org}\nEngagement Type: ${type}\n\nObjectives & Context:\n${message}`
+      );
+
+      const feedback = document.getElementById('formFeedback');
+      feedback.textContent = 'Opening your email client to dispatch your inquiry securely...';
+      feedback.classList.remove('hidden');
+
+      window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
