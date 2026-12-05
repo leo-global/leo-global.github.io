@@ -51,9 +51,11 @@
 
          <!-- Desktop Menu -->
         <nav class="hidden md:flex items-center gap-3">
-          <a href="#vision" class="px-5 py-2.5 rounded-lg bg-[#034641] text-white text-sm font-medium hover:bg-[#023531] transition shadow-sm">
-            Our Vision
-          </a>
+          <a href="#vision"
+   onclick="event.preventDefault(); document.getElementById('vision').classList.toggle('hidden');"
+   class="px-5 py-2.5 rounded-lg bg-[#034641] text-white text-sm font-medium hover:bg-[#023531] transition shadow-sm">
+  Our Vision
+</a>
 
           <a href="#programs" class="px-5 py-2.5 rounded-lg bg-[#034641] text-white text-sm font-medium hover:bg-[#023531] transition shadow-sm">
             Member Directory
@@ -86,7 +88,7 @@
   
 
   <!-- Vision & Approach -->
-  <section id="vision" class="py-20 lg:py-28 bg-slate-50">
+  <section id="vision" class="hidden py-8 lg:py-12 bg-slate-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-left">
         <span class="text-xs font-bold tracking-widest uppercase text-[#034641]">
