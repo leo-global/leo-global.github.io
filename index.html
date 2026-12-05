@@ -65,9 +65,29 @@
             Think Tank
           </a>
 
-          <a href="#programs" class="px-5 py-2.5 rounded-lg bg-[#034641] text-white text-sm font-medium hover:bg-[#023531] transition shadow-sm">
-            Book Series
-          </a>
+          
+<details class="relative">
+  <summary class="list-none cursor-pointer px-5 py-2.5 rounded-lg bg-[#034641] text-white text-sm font-medium hover:bg-[#023531] transition shadow-sm">
+    Book Series &#9662;
+  </summary>
+
+  <div class="absolute top-full left-0 mt-2 w-80 bg-white border border-slate-200 rounded-lg shadow-xl overflow-hidden z-50">
+
+    <a href="#programs"
+       onclick="document.getElementById('programs').classList.remove('hidden'); document.getElementById('book-series-authors').classList.add('hidden'); this.closest('details').removeAttribute('open');"
+       class="block px-4 py-3 text-sm font-medium text-[#034641] hover:bg-slate-100">
+      The Servant Leadership 2.0 Book Series
+    </a>
+
+    <a href="#book-series-authors"
+       onclick="document.getElementById('programs').classList.add('hidden'); document.getElementById('book-series-authors').classList.remove('hidden'); this.closest('details').removeAttribute('open');"
+       class="block px-4 py-3 text-sm font-medium text-[#034641] hover:bg-slate-100 border-t border-slate-200">
+      Book Series Authors
+    </a>
+
+  </div>
+</details>
+
 
           <a href="#multimedia" class="px-5 py-2.5 rounded-lg bg-[#034641] text-white text-sm font-medium hover:bg-[#023531] transition shadow-sm">
             Multimedia
@@ -96,6 +116,41 @@
   </section>
 
   
+<!-- Book Series Authors -->
+<section id="book-series-authors" class="hidden pt-6 pb-10 scroll-mt-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <h2 class="font-serif text-3xl font-bold text-[#034641] text-center mb-6">
+      Book Series Authors
+    </h2>
+
+    <!-- Volume I -->
+    <div class="mb-8">
+      <h3 class="font-serif text-2xl font-bold text-[#034641] border-b border-[#C5A880] pb-3">
+        Volume I
+      </h3>
+      <!-- Add Volume I Authors Here -->
+    </div>
+
+    <!-- Volume II -->
+    <div class="mb-8">
+      <h3 class="font-serif text-2xl font-bold text-[#034641] border-b border-[#C5A880] pb-3">
+        Volume II
+      </h3>
+      <!-- Add Volume II Authors Here -->
+    </div>
+
+    <!-- Volume III -->
+    <div class="mb-8">
+      <h3 class="font-serif text-2xl font-bold text-[#034641] border-b border-[#C5A880] pb-3">
+        Volume III
+      </h3>
+      <!-- Add Volume III Authors Here -->
+    </div>
+
+  </div>
+</section>
+
 
   <!-- Vision & Approach -->
    <!-- Book Series Authors & Editorial Leadership -->
