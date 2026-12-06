@@ -54,7 +54,6 @@
         <nav class="hidden lg:flex items-center gap-3">
 
           <a href="#vision"
-             onclick="event.preventDefault(); document.getElementById('vision').classList.toggle('hidden');"
              class="px-5 py-2.5 rounded-lg bg-[#034641] text-white text-sm font-medium hover:bg-[#023531] transition shadow-sm">
             Our Vision
           </a>
@@ -72,13 +71,11 @@
   <div class="absolute top-full left-0 mt-2 w-80 bg-white border border-slate-200 rounded-lg shadow-xl overflow-hidden z-50">
 
     <a href="#programs"
-       onclick="document.getElementById('programs').classList.remove('hidden'); document.getElementById('book-series-authors').classList.add('hidden'); this.closest('details').removeAttribute('open');"
        class="block px-4 py-3 text-sm font-medium text-[#034641] hover:bg-slate-100">
       The Servant Leadership 2.0 Book Series
     </a>
 
     <a href="#book-series-authors"
-       onclick="document.getElementById('programs').classList.add('hidden'); document.getElementById('book-series-authors').classList.remove('hidden'); this.closest('details').removeAttribute('open');"
        class="block px-4 py-3 text-sm font-medium text-[#034641] hover:bg-slate-100 border-t border-slate-200">
       Book Series Authors
     </a>
@@ -88,8 +85,8 @@
           <details class="relative">
             <summary class="list-none cursor-pointer px-5 py-2.5 rounded-lg bg-[#034641] text-white text-sm font-medium hover:bg-[#023531] transition shadow-sm">Multimedia &#9662;</summary>
             <div class="absolute top-full right-0 mt-2 w-56 bg-white border border-slate-200 rounded-lg shadow-xl overflow-hidden z-50">
-              <a href="#narrated-comics" onclick="showMedia('narrated-comics',this)" class="block px-4 py-3 text-sm font-medium text-[#034641] hover:bg-slate-100">Narrated Comics</a>
-              <a href="#videos-podcasts" onclick="showMedia('videos-podcasts',this)" class="block px-4 py-3 text-sm font-medium text-[#034641] hover:bg-slate-100 border-t border-slate-200">Videos, Podcasts</a>
+              <a href="#narrated-comics" class="block px-4 py-3 text-sm font-medium text-[#034641] hover:bg-slate-100">Narrated Comics</a>
+              <a href="#videos-podcasts" class="block px-4 py-3 text-sm font-medium text-[#034641] hover:bg-slate-100 border-t border-slate-200">Videos, Podcasts</a>
             </div>
           </details>
 
@@ -101,15 +98,15 @@
         <details class="relative lg:hidden" id="mobile-menu">
           <summary class="list-none cursor-pointer px-4 py-2 rounded-lg bg-[#034641] text-white font-medium">Menu &#9662;</summary>
           <nav class="absolute right-0 top-full mt-2 w-72 max-w-[85vw] max-h-[75vh] overflow-auto bg-white border border-slate-200 rounded-lg shadow-xl p-2 text-[#034641] text-sm font-medium">
-            <a class="block p-3" href="#vision" onclick="document.getElementById('vision').classList.remove('hidden')">Our Vision</a>
+            <a class="block p-3" href="#vision">Our Vision</a>
             <a class="block p-3" href="#think-tank">Think Tank</a>
             <details><summary class="cursor-pointer p-3">Book Series</summary>
-              <a class="block pl-6 py-3" href="#programs" onclick="document.getElementById('programs').classList.remove('hidden');document.getElementById('book-series-authors').classList.add('hidden')">The Servant Leadership 2.0 Book Series</a>
-              <a class="block pl-6 py-3" href="#book-series-authors" onclick="document.getElementById('book-series-authors').classList.remove('hidden');document.getElementById('programs').classList.add('hidden')">Book Series Authors</a>
+              <a class="block pl-6 py-3" href="#programs">The Servant Leadership 2.0 Book Series</a>
+              <a class="block pl-6 py-3" href="#book-series-authors">Book Series Authors</a>
             </details>
             <details><summary class="cursor-pointer p-3">Multimedia</summary>
-              <a class="block pl-6 py-3" href="#narrated-comics" onclick="showMedia('narrated-comics',this)">Narrated Comics</a>
-              <a class="block pl-6 py-3" href="#videos-podcasts" onclick="showMedia('videos-podcasts',this)">Videos, Podcasts</a>
+              <a class="block pl-6 py-3" href="#narrated-comics">Narrated Comics</a>
+              <a class="block pl-6 py-3" href="#videos-podcasts">Videos, Podcasts</a>
             </details>
             <a class="block p-3" href="#contact">Request Consultation</a>
           </nav>
@@ -133,7 +130,7 @@
 
   
 <!-- Book Series Authors -->
-<section id="book-series-authors" class="hidden pt-6 pb-10 scroll-mt-24 bg-slate-50">
+<section id="book-series-authors" hidden class="hidden pt-6 pb-10 scroll-mt-24 bg-slate-50">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <h2 class="font-serif text-3xl font-bold text-[#034641] text-center mb-6">
@@ -170,7 +167,7 @@
 
   <!-- Vision & Approach -->
    <!-- Book Series Authors & Editorial Leadership -->
-  <section id="programs" class="hidden pt-8 pb-10 scroll-mt-24 bg-slate-50">
+  <section id="programs" hidden class="hidden pt-8 pb-10 scroll-mt-24 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       
@@ -355,7 +352,7 @@
 
     </div>
   </section>
-  <section id="vision" class="hidden py-8 lg:py-12 bg-slate-50">
+  <section id="vision" hidden class="hidden py-8 lg:py-12 bg-slate-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-left">
         <span class="text-xs font-bold tracking-widest uppercase text-[#034641]">
@@ -413,7 +410,7 @@
     </div>
   </section>
 
-  <section id="narrated-comics" class="hidden py-10 scroll-mt-24 bg-slate-50 border-t border-slate-200">
+  <section id="narrated-comics" hidden class="hidden py-10 scroll-mt-24 bg-slate-50 border-t border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="font-serif text-3xl font-bold text-[#034641] text-center">Narrated Comics</h2>
       <p class="text-center text-slate-600 mt-3">Leadership stories brought to life through visual storytelling and interactive narration.</p>
@@ -430,7 +427,7 @@
       </article>
     </div>
   </section>
-  <section id="videos-podcasts" class="hidden py-10 scroll-mt-24 bg-slate-50 border-t border-slate-200">
+  <section id="videos-podcasts" hidden class="hidden py-10 scroll-mt-24 bg-slate-50 border-t border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="font-serif text-3xl font-bold text-[#034641]">Videos, Podcasts</h2>
       <div class="mt-8 grid sm:grid-cols-2 gap-5">
@@ -515,14 +512,31 @@
 
   <script>
 
-    function showMedia(id, link) {
-      ['narrated-comics','videos-podcasts'].forEach(key => document.getElementById(key).classList.toggle('hidden',key !== id));
-      if(link) link.closest('details').removeAttribute('open');
+    const pageIds = ['vision','think-tank','programs','book-series-authors','narrated-comics','videos-podcasts','contact'];
+    function showPage(id) {
+      const home = !pageIds.includes(id);
+      pageIds.forEach(key => {
+        const section = document.getElementById(key);
+        const visible = home ? ['think-tank','contact'].includes(key) : key === id;
+        section.classList.toggle('hidden', !visible);
+        section.hidden = !visible;
+      });
+      document.querySelectorAll('header details[open]').forEach(el => el.removeAttribute('open'));
     }
-    document.getElementById('mobile-menu').addEventListener('click',function(e){if(e.target.closest('a')) this.removeAttribute('open');});
-    function revealMediaHash(){const id=location.hash.slice(1);if(['narrated-comics','videos-podcasts'].includes(id)){showMedia(id);document.getElementById(id).scrollIntoView();}}
-    window.addEventListener('hashchange',revealMediaHash);
-    window.addEventListener('load',revealMediaHash);
+    function syncPage() { showPage(location.hash.slice(1)); }
+    document.querySelector('header').addEventListener('click', function(e) {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const id = link.getAttribute('href').slice(1);
+      if (id && !pageIds.includes(id)) return;
+      e.preventDefault();
+      if (location.hash.slice(1) !== id) history.pushState(null, '', id ? '#' + id : location.pathname + location.search);
+      showPage(id);
+      window.scrollTo(0, 0);
+    });
+    window.addEventListener('hashchange', syncPage);
+    window.addEventListener('popstate', syncPage);
+    syncPage();
 
     // Auto-update copyright year
     document.getElementById('year').textContent = new Date().getFullYear();
