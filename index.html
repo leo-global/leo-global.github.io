@@ -280,7 +280,7 @@
        class="block px-4 py-3 text-sm font-medium text-[#034641] hover:bg-slate-100 border-t border-slate-200">
       Book Series Authors
     </a>
-
+<a href="#sample-chapters">Sample Chapters</a>
   </div>
 </details>
           <a href="#leadership-lab" class="px-2.5 py-2 rounded-lg bg-[#034641] text-white text-xs font-medium hover:bg-[#023531] transition shadow-sm">LEO Leadership Lab</a>
@@ -306,6 +306,7 @@
             <details><summary class="cursor-pointer p-3">Book Series</summary>
               <a class="block pl-6 py-3" href="#programs">The Servant Leadership 2.0 Book Series</a>
               <a class="block pl-6 py-3" href="#book-series-authors">Book Series Authors</a>
+              <a class="block pl-6 py-3" href="#sample-chapters">Sample Chapters</a>
             </details>
             <a class="block p-3" href="#leadership-lab">LEO Leadership Lab</a>
             <a class="block p-3" href="#leadership-academy">Global Leadership Academy</a>
@@ -333,7 +334,80 @@
     </div>
   </section>
 
-  
+  <!-- Sample Chapters & Published Articles -->
+<section id="sample-chapters" hidden class="hidden pt-6 pb-10 scroll-mt-24 bg-slate-50">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <h2 class="font-serif text-3xl font-bold text-[#034641] text-center mb-6">
+      Sample Chapters &amp; Published Articles
+    </h2>
+
+    <p class="text-slate-600 text-center mb-10">
+      Explore selected chapters and published articles connected to the Servant Leadership 2.0 Book Series.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Article 1 -->
+      <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+
+        <h3 class="font-serif text-xl font-bold text-[#034641] mb-3">
+          The X-Point of Trust and Service: How Defining Moments Become Leadership Legacy
+        </h3>
+
+        <p class="text-slate-600 mb-2">
+          Jenny Guan
+        </p>
+
+        <p class="text-sm text-slate-500 mb-4">
+          Leader to Leader | Wiley | 2026
+        </p>
+
+        <p class="text-sm text-[#034641] mb-5">
+          DOI: 10.1002/ltl.70117
+        </p>
+
+        <a href="https://onlinelibrary.wiley.com/doi/epdf/10.1002/ltl.70117"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-block px-5 py-3 rounded-lg bg-[#034641] text-white font-medium hover:bg-[#023531]">
+          Read PDF &rarr;
+        </a>
+
+      </article>
+
+      <!-- Article 2 -->
+      <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+
+        <h3 class="font-serif text-xl font-bold text-[#034641] mb-3">
+          Servant Leadership: From Self to Others — A Cycle of Aesthetic Service
+        </h3>
+
+        <p class="text-slate-600 mb-2">
+          Jenny Guan
+        </p>
+
+        <p class="text-sm text-slate-500 mb-4">
+          Leader to Leader | Wiley | 2026
+        </p>
+
+        <p class="text-sm text-[#034641] mb-5">
+          DOI: 10.1002/ltl.70020
+        </p>
+
+        <a href="https://onlinelibrary.wiley.com/doi/epdf/10.1002/ltl.70020"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-block px-5 py-3 rounded-lg bg-[#034641] text-white font-medium hover:bg-[#023531]">
+          Read PDF &rarr;
+        </a>
+
+      </article>
+
+    </div>
+  </div>
+</section>
 <!-- Book Series Authors -->
 <section id="book-series-authors" hidden class="hidden pt-6 pb-10 scroll-mt-24 bg-slate-50">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1337,9 +1411,8 @@
   </footer>
 
   <script>
-
-    const pageIds = ['vision','think-tank','programs','book-series-authors','leadership-lab','leadership-academy','narrated-comics','videos-podcasts','contact'];
-    function showPage(id) {
+const pageIds = ['vision','think-tank','programs','book-series-authors','sample-chapters','leadership-lab','leadership-academy','narrated-comics','videos-podcasts','contact'];
+        function showPage(id) {
       const home = !pageIds.includes(id);
       pageIds.forEach(key => {
         const section = document.getElementById(key);
