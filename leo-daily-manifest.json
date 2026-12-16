@@ -1,6 +1,6 @@
 {
-  "name": "LEO Daily Leadership",
-  "short_name": "LEO Daily",
+  "name": "Weekly Leadership",
+  "short_name": "Weekly Leadership",
   "start_url": "./daily.html",
   "display": "standalone",
   "background_color": "#faf8f1",

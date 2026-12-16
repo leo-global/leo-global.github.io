@@ -1,0 +1,51 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-14",
+      "title": "From Success to Legacy",
+      "subtitle": "A 30-Minute Executive Leadership Development Module",
+      "image": "weekly-leadership-01.jpg",
+      "intro": "Based on the article, “The X-Point of Trust and Service: How Defining Moments Become Leadership Legacy,” published in Leader to Leader (Wiley). This module is designed as a free resource for leadership development, executive coaching, and organizational learning.",
+      "audience": "Executives, senior managers, and emerging leaders",
+      "themes": "Trust · Service · Stewardship · Vulnerability · Leadership Legacy",
+      "objectives": [
+        "Recognize defining moments that shape their leadership legacy.",
+        "Explore the role of trust, service, and vulnerability in leadership.",
+        "Reflect on how personal achievements can be transformed into lasting contributions.",
+        "Identify actionable ways to empower the next generation of leaders."
+      ],
+      "sections": [
+        {
+          "title": "01 Reading — 5 Minutes",
+          "intro": "Read the true story of Roy Holley and Jenny Guan, exploring how an encounter between a seasoned executive and an emerging leader became a defining moment of trust, service, and stewardship."
+        },
+        {
+          "title": "02 Reflection — 10 Minutes",
+          "intro": "Reflect on the defining moments of your own leadership journey.",
+          "questions": [
+            "Who entrusted you with an opportunity that transformed your life?",
+            "When have you made a meaningful difference in someone else's development?",
+            "What values and experiences would you like to pass on to future generations?"
+          ]
+        },
+        {
+          "title": "03 Discussion — 10 Minutes",
+          "intro": "Explore the relationship between trust, empowerment, vulnerability, and leadership legacy.",
+          "questions": [
+            "How can leaders transform personal influence into lasting contributions?",
+            "How can vulnerability become a source of meaningful leadership?",
+            "What does it mean to empower others beyond conventional mentorship?",
+            "How can organizations foster a culture of stewardship and intergenerational learning?"
+          ]
+        },
+        {
+          "title": "04 Commitment — 5 Minutes",
+          "intro": "Identify one concrete action you will take within the next 30 days to support the growth of an emerging leader.",
+          "closing": "Consider sharing knowledge, extending trust, creating opportunities, recognizing contributions, or preserving valuable leadership experiences for future generations."
+        }
+      ],
+      "reflection": "What will remain of your leadership when your title is gone?",
+      "link": "https://doi.org/10.1002/ltl.70117"
+    }
+  ]
+}
