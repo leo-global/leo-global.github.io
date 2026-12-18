@@ -1,0 +1,25 @@
+{
+  "name": "手机英语画本",
+  "short_name": "英语画本",
+  "description": "生活场景英语点读画本",
+  "lang": "zh-CN",
+  "start_url": "./mobile-english.html",
+  "scope": "./mobile-english.html",
+  "display": "standalone",
+  "background_color": "#faf8f1",
+  "theme_color": "#19382e",
+  "icons": [
+    {
+      "src": "./mobile-english-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./mobile-english-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
