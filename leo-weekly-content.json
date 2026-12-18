@@ -46,6 +46,53 @@
       ],
       "reflection": "What will remain of your leadership when your title is gone?",
       "link": "https://doi.org/10.1002/ltl.70117"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "From Self to Others",
+      "subtitle": "A 30-Minute Leadership Development Module",
+      "image": "weekly-leadership-02.jpg",
+      "intro": "Based on Jenny Guan’s article, “Servant Leadership: From Self to Others: A Cycle of Aesthetic Service,” published in Leader to Leader (Wiley). This module is designed as a free resource for leadership development, coaching, and organizational learning.",
+      "audience": "Executives, managers, educators, and emerging leaders",
+      "themes": "Servant Leadership · Self-Awareness · Empathy · Mutual Recognition · Belonging",
+      "objectives": [
+        "Understand the Aesthetic Cycle of Service: See Me, See Others, and See Us.",
+        "Recognize the human longing to be seen, heard, and valued.",
+        "Explore how service fosters self-awareness, connection, and mutual recognition.",
+        "Identify practical ways to strengthen belonging within teams and communities."
+      ],
+      "sections": [
+        {
+          "title": "01 Reading — 5 Minutes",
+          "intro": "Read Jenny Guan’s account of arriving at Purdue University and co-founding the Leadership Enhancement Organization (LEO). Focus on how sharing students’ leadership stories connected them with senior leaders and opened developmental opportunities. Explore the Aesthetic Cycle of Service and the Aesthetics of Resonant Consensus."
+        },
+        {
+          "title": "02 Reflection — 10 Minutes",
+          "intro": "Reflect on the three stages of the Aesthetic Cycle of Service: See Me (the longing for recognition), See Others (connection through service), and See Us (an awakening to shared beauty).",
+          "questions": [
+            "See Me: When have you felt overlooked, and what does genuine recognition mean to you?",
+            "See Others: When have you helped someone feel recognized or valued? How did serving them change your awareness of yourself?",
+            "See Us: When has shared purpose created a genuine sense of belonging for you?"
+          ]
+        },
+        {
+          "title": "03 Discussion — 10 Minutes",
+          "intro": "Explore how mutual recognition and service can shape leadership practice.",
+          "questions": [
+            "How can leaders move from seeking recognition to recognizing others?",
+            "How can everyday acts of service foster empathy and meaningful relationships?",
+            "How can leaders create environments where people feel seen, heard, and valued?",
+            "How can reciprocity and shared purpose transform a group of individuals into a community?"
+          ]
+        },
+        {
+          "title": "04 Commitment — 5 Minutes",
+          "intro": "Identify one concrete action you will take within the next seven days to help someone feel genuinely seen, heard, and valued.",
+          "closing": "Consider listening without interruption, recognizing an overlooked contribution, sharing someone’s story with permission, creating a developmental opportunity, or expressing sincere appreciation."
+        }
+      ],
+      "reflection": "What if the best way to be seen is to see others through service?",
+      "link": "https://doi.org/10.1002/ltl.70020"
     }
   ]
 }
