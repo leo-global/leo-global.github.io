@@ -259,14 +259,17 @@ function toggleAutoplay(on){
  automatic=on;
  if($('auto')){$('auto').innerHTML=ico(on?'pause':'play',18)+(on?'停止连播':'自动连播');$('auto').classList.toggle('on',on)}
 }
-function speak(src,el,then,voice=false){
+function speak(src,el,then,voice=false,onStarted){
  stopAudio();const id=seq;
  const fail=()=>{if(seq!==id)return;stopAudio();toggleAutoplay(false);toast('请再点一次播放，或使用下方播放器。');if($('fallback')){$('fallback').src=src;$('fallback').hidden=false}};
  const audio=player=new Audio(src);
  if(!voice)audio.playbackRate=slow?.85:1;
  if(el)el.classList.add('playing');
  audio.onended=()=>{if(id!==seq)return;player=null;el?.classList.remove('playing');then?.()};
- audio.onerror=fail;audio.play().catch(fail);
+ audio.onerror=fail;
+ const playback=audio.play();
+ if(playback&&typeof playback.then==='function')playback.then(()=>{if(id===seq)onStarted?.()}).catch(fail);
+ else onStarted?.();
 }
 function hear(k,done){
  const i=book,j=page,c=getCard(i,j);
@@ -278,7 +281,7 @@ function hear(k,done){
     if(p.heard[j]===3&&!automatic)toast(pages(p)===lengthOf(i)?'星星全部点亮，来听音挑战吧！':'点亮一颗星！')
   }
   if(done)done()
- });
+ },false,()=>trackEvent('english_audio_play',{book_id:books[i].id,book_title:books[i].title,page_number:j+1,content_type:k===0?'word':'sentence',content_text:k===0?c.word:c.line}));
 }
 function delayed(fn,ms){const stamp=seq;setTimeout(()=>{if(stamp===seq&&automatic)fn()},ms)}
 function playSequence(){
@@ -356,6 +359,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec)endRec
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let quizIndex=0;
 function challenge(){
+ trackEvent('listening_challenge_started',{book_id:books[book].id,book_title:books[book].title});
  quizSet=shuffle(allPages()).slice(0,3);
  quizIndex=data.progress[book].score%3;quizQuestion()
 }
@@ -368,16 +372,18 @@ function quizQuestion(){
  <div class="grid">${choices.map((j,n)=>`<button class="answer" data-do="answer" data-v="${j}"><img src="${img(getCard(book,j))}" alt="选项 ${n+1}"><span>${String.fromCharCode(65+n)}</span></button>`).join('')}</div><p class="tip" id="feedback" role="status">选错也没关系，可以多听几次。</p></div>`;
  repeatQuiz()
 }
-function repeatQuiz(){speak(sound(getCard(book,quizSet[quizIndex]),0),$('repeat'))}
+function repeatQuiz(){const c=getCard(book,quizSet[quizIndex]);speak(sound(c,0),$('repeat'),null,false,()=>trackEvent('challenge_audio_play',{book_id:books[book].id,content_text:c.word,question_number:quizIndex+1}))}
 function answer(n,el){
  if(quizBusy)return;
  const p=data.progress[book],c=getCard(book,n),ok=n===quizSet[quizIndex];
- if(!ok){$('feedback').textContent='这是 '+c.word+'，再听听另一个词吧！';el.classList.add('wrong');repeatQuiz();return}
+ if(!ok){trackEvent('listening_challenge_answer',{book_id:books[book].id,question_number:quizIndex+1,correct:false});$('feedback').textContent='这是 '+c.word+'，再听听另一个词吧！';el.classList.add('wrong');repeatQuiz();return}
+ trackEvent('listening_challenge_answer',{book_id:books[book].id,question_number:quizIndex+1,correct:true});
  quizBusy=true;stopAudio();el.classList.add('correct');$('feedback').textContent='答对了！ '+c.word+' · '+c.zh[0];
  const first=!finished(p);quizIndex++;if(first){p.score=quizIndex;save()}
  const current=location.hash;setTimeout(()=>{
  if(current!==location.hash||!quizBusy)return;
  if(quizIndex<3)quizQuestion();else{
+  trackEvent('listening_challenge_completed',{book_id:books[book].id,book_title:books[book].title,questions_completed:3});
   head();$('app').innerHTML=`<div class="win"><div class="medal">${coin}</div><h2>${name()}，挑战成功！</h2>
   <p class="tip">${books[book].title} · ${lengthOf(book)} 颗星已点亮</p>
   <h3>${first?'+10 枚星星币':'再次通关，星星币已在首次通关时领取'}</h3>
@@ -427,13 +433,14 @@ async function shareBook(){
  popup('分享绘本','<p>长按复制这个地址</p><input class="nickname" readonly value="'+safe(url)+'">')
 }
 function install(){
+ trackEvent('install_cta_click',{page_path:location.pathname});
  if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){toast('已从主屏幕打开绘本。');return}
  if(installPrompt){installPrompt.prompt();installPrompt=null;return}
  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  popup('添加至主屏幕','<p>'+(ios?'在 Safari 中打开绘本，点分享图标，选择「添加到主屏幕」。':'在手机浏览器中打开绘本，点浏览器菜单，选择「安装应用」或「添加到主屏幕」。')+'</p><button class="primary wide" data-do="close">知道了</button>')
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
-window.addEventListener('appinstalled',()=>{installPrompt=null;toast('leo 小狮星绘本馆已安装')});
+window.addEventListener('appinstalled',()=>{trackEvent('pwa_installed',{page_path:location.pathname});installPrompt=null;toast('leo 小狮星绘本馆已安装')});
 function selectSlide(n){
  slide=(n+3)%3;
  const el=document.querySelector('.hero');if(el)el.outerHTML=hero()
@@ -490,7 +497,7 @@ document.addEventListener('click',e=>{
   case 'sharepic':sharePicture();break;
   case 'sharebook':shareBook();break;
   case 'install':install();break;
-  default:handleGame(act,n);
+  default:trackEvent('game_interaction',{action:act,book_id:books[game?.i??book]?.id||'unknown'});handleGame(act,n);
  }
 });
 $('modal').addEventListener('click',e=>{if(e.target===$('modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
