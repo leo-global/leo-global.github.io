@@ -2,6 +2,13 @@
 const STATIC=true;
 let familyStore='';
 const $=id=>document.getElementById(id);
+
+// Google Analytics 4: event tracking (safe if GA4 is unavailable or blocked)
+function trackEvent(name, params={}) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, params);
+  }
+}
 const books=[
  {id:'shopping',title:'超市大采购',en:'Let’s Go Shopping!',sub:'购物篇',desc:'推上购物车，找到牛奶、香蕉和面包！',cover:2},
  {id:'cooking',title:'一起做松饼',en:'Cooking',sub:'厨房篇 · 一起做松饼',desc:'跟着爸爸妈妈，做一份香喷喷的松饼！',cover:0},
@@ -82,8 +89,20 @@ function head(){
   </div>`;
   $('foot').innerHTML=`<span class="signature"><b>leo™ 领导力学院 · 小狮星绘本馆</b><small>© 2026 Zhiyun Jenny Guan. All rights reserved.</small></span><div><button data-do="sharebook">${ico('share',17)}分享绘本</button><button data-do="install">${ico('phone',17)}添加至主屏幕</button></div>`;
 }
-function openBook(i,reset=false){if(!Number.isInteger(i)||i<0||i>=books.length)return;go(i,reset?0:data.progress[i].page)}
-function go(i,n){const target=books[i].id+'/'+(n+1);if(location.hash==='#'+target)render();else location.hash=target}
+function openBook(i,reset=false){
+  if(!Number.isInteger(i)||i<0||i>=books.length)return;
+  trackEvent('storybook_open', {book_id:books[i].id, book_title:books[i].title});
+  go(i,reset?0:data.progress[i].page)
+}
+function go(i,n){
+  const target=books[i].id+'/'+(n+1);
+  trackEvent('storybook_page_open', {
+    book_id:books[i].id,
+    book_title:books[i].title,
+    page_number:n+1
+  });
+  if(location.hash==='#'+target)render();else location.hash=target
+}
 function hero(){
  const i=slides[slide],b=books[i],p=data.progress[i];
  return `<section class="hero tone${i}" aria-label="推荐绘本">
