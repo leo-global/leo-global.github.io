@@ -93,6 +93,56 @@
       ],
       "reflection": "What if the best way to be seen is to see others through service?",
       "link": "https://doi.org/10.1002/ltl.70020"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "When to Guide, When to Step Back",
+      "subtitle": "A 30-Minute Leadership Development Module",
+      "image": "weekly-leadership-03.jpg",
+      "intro": "Based on Suzie Bishop’s article, “Caring: The Heart of the Situational Leadership® Model,” published in Leader to Leader (Wiley). This module is designed as a free resource for leadership development, coaching, and organizational learning.",
+      "audience": "Executives, managers, educators, mentors, and emerging leaders",
+      "themes": "Caring · Situational Leadership® · Trust · Autonomy · Coaching",
+      "objectives": [
+        "Distinguish experience with a specific task from overall job experience.",
+        "Recognize when a colleague needs clear steps, a chance to practice, or room to decide.",
+        "Ask a question that makes it easier for someone to request help.",
+        "Agree on a next step and a time to revisit the level of support."
+      ],
+      "sections": [
+        {
+          "title": "01 Reading — 5 Minutes",
+          "intro": "Read “Caring Is the Heart of Leadership.” Bishop describes how her family practiced leadership in everyday decisions. Notice how she would guide someone who feels nervous about a new task and how she would stay available to someone who can handle it independently.",
+          "closing": "Try this check-in: “Which part would you like to handle yourself? Which step should we walk through together?” Listen, then agree on when to check in again."
+        },
+        {
+          "title": "02 Reflection — 10 Minutes",
+          "intro": "Think of a recent task you asked someone to take on. Replay the moment you decided how much guidance to offer.",
+          "questions": [
+            "What did you ask them to do? What had you seen them do independently before?",
+            "When did you step in or step back? How did they respond?",
+            "What could you ask next time to make it easier for them to share a concern?"
+          ]
+        },
+        {
+          "title": "03 Discussion — 10 Minutes",
+          "intro": "Explore how leaders show care by adapting their support to the task at hand.",
+          "questions": [
+            "Why might an experienced team member need guidance on a new task?",
+            "How can leaders make it easier for people to ask for help?",
+            "When can well-intentioned guidance undermine someone’s confidence?",
+            "How can leaders give people room to make decisions while staying available for support?"
+          ]
+        },
+        {
+          "title": "04 Commitment — 5 Minutes",
+          "intro": "Choose one person and one task for the next seven days. Write down the question you’ll ask before you offer advice.",
+          "closing": "Complete this commitment: “This week I’ll ask ___ about ___. Based on their answer, I’ll adjust my support by ___. We’ll check in again on ___.”"
+        }
+      ],
+      "reflection": "How can you tell when the same person needs more guidance or more room to decide?",
+      "link": "https://doi.org/10.1002/ltl.70069",
+      "credit": "Caring: The Heart of the Situational Leadership® Model",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
     }
   ]
 }
