@@ -263,5 +263,245 @@ const cards = [
       56.0,
       86.0
     ]
+  },
+  {
+    "key": "school-0",
+    "word": "school",
+    "line": "I walk to school.",
+    "zh": [
+      "学校",
+      "我走路去上学。"
+    ],
+    "spot": [
+      69,
+      32,
+      40,
+      60
+    ],
+    "talk": [
+      "到学校啦，你能找到钟吗？",
+      "Can you see the clock?",
+      "Yes, I can!"
+    ]
+  },
+  {
+    "key": "school-1",
+    "word": "bag",
+    "line": "I hang up my bag.",
+    "zh": [
+      "书包",
+      "我把书包挂起来。"
+    ],
+    "spot": [
+      75,
+      57,
+      39,
+      67
+    ],
+    "talk": [
+      "今天是谁自己收好了书包？",
+      "Whose bag is this?",
+      "It’s my bag!"
+    ]
+  },
+  {
+    "key": "school-2",
+    "word": "desk",
+    "line": "Come to my desk!",
+    "zh": [
+      "课桌",
+      "来我课桌这儿吧！"
+    ],
+    "spot": [
+      51,
+      84,
+      70,
+      23
+    ],
+    "talk": [
+      "新同学有点害羞，给她指指空位吧。",
+      "Can I sit here?",
+      "Yes, please!"
+    ]
+  },
+  {
+    "key": "school-3",
+    "word": "pencil",
+    "line": "You can use my pencil.",
+    "zh": [
+      "铅笔",
+      "你可以用我的铅笔。"
+    ],
+    "spot": [
+      50,
+      67,
+      43,
+      13
+    ],
+    "talk": [
+      "先问问对方想用哪种颜色，再递给她。",
+      "Red or blue?",
+      "Red, please."
+    ]
+  },
+  {
+    "key": "school-4",
+    "word": "picture",
+    "line": "We draw a picture.",
+    "zh": [
+      "图画",
+      "我们一起画了一幅画。"
+    ],
+    "spot": [
+      52,
+      65,
+      50,
+      58
+    ],
+    "talk": [
+      "你画太阳，我来画彩虹，一起完成它。",
+      "What can you draw?",
+      "A rainbow!"
+    ]
+  },
+  {
+    "key": "school-5",
+    "word": "friend",
+    "line": "I have a new friend!",
+    "zh": [
+      "朋友",
+      "我交到新朋友啦！"
+    ],
+    "spot": [
+      75,
+      40,
+      38,
+      58
+    ],
+    "talk": [
+      "如果还有一位小朋友没加入，你会怎么邀请？",
+      "Can I play, too?",
+      "Come and play!"
+    ]
+  },
+  {
+    "key": "tomato-0",
+    "word": "tomato",
+    "line": "I wash a tomato.",
+    "zh": [
+      "西红柿",
+      "我洗一个西红柿。"
+    ],
+    "spot": [
+      68,
+      69,
+      26,
+      35
+    ],
+    "talk": [
+      "在水龙头旁洗番茄，看看它是什么颜色。",
+      "What color is it?",
+      "It’s red!"
+    ]
+  },
+  {
+    "key": "tomato-1",
+    "word": "eggs",
+    "line": "Dad cracks two eggs.",
+    "zh": [
+      "鸡蛋（复数）",
+      "爸爸打了两个鸡蛋。"
+    ],
+    "spot": [
+      44,
+      85,
+      27,
+      18
+    ],
+    "talk": [
+      "一起数数蛋黄。碰过生鸡蛋要洗手哦。",
+      "How many eggs?",
+      "Two eggs!"
+    ]
+  },
+  {
+    "key": "tomato-2",
+    "word": "bowl",
+    "line": "I use a blue bowl.",
+    "zh": [
+      "碗",
+      "我用一个蓝色的碗。"
+    ],
+    "spot": [
+      50,
+      75,
+      70,
+      46
+    ],
+    "talk": [
+      "用空碗假装搅拌，数到三就请对方接手。",
+      "Can I try?",
+      "Your turn!"
+    ]
+  },
+  {
+    "key": "tomato-3",
+    "word": "pan",
+    "line": "Dad cooks in the pan.",
+    "zh": [
+      "平底锅",
+      "爸爸用平底锅炒菜。"
+    ],
+    "spot": [
+      41,
+      78,
+      74,
+      40
+    ],
+    "talk": [
+      "热锅只交给大人，小朋友站远一点看。",
+      "Who is cooking?",
+      "Dad is!"
+    ]
+  },
+  {
+    "key": "tomato-4",
+    "word": "plate",
+    "line": "Look at the plate!",
+    "zh": [
+      "盘子",
+      "看盘子里的菜！"
+    ],
+    "spot": [
+      55,
+      80,
+      70,
+      37
+    ],
+    "talk": [
+      "菜上桌了，有哪两种颜色？",
+      "What colors can you see?",
+      "Red and yellow!"
+    ]
+  },
+  {
+    "key": "tomato-5",
+    "word": "rice",
+    "line": "We eat it with rice.",
+    "zh": [
+      "米饭",
+      "我们配着米饭吃。"
+    ],
+    "spot": [
+      52,
+      52,
+      20,
+      16
+    ],
+    "talk": [
+      "先问问家人要不要添饭，听完再行动。",
+      "Would you like some rice?",
+      "Yes, please!"
+    ]
   }
 ];

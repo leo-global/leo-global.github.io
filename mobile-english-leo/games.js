@@ -21,6 +21,15 @@ const kindness=[
   ['小狗的心情','请家人扮一只想交朋友或想休息的小狗。','Can we play?','伸出手掌，等小狗点头再击掌。如果它摇头，就安静地给它一点空间。','Maybe later.','等一会儿吧。'],
   ['跟着我慢慢走','家人扮一只走得慢的小鸭子。','I’ll wait for you.','和家人走三步，看看他有没有跟上。放慢脚步，等他和你并排。','Let’s go!','我们走吧！']
  ]
+ ,[
+  ['给你留个座','家人扮演第一天来上课的新同学。','Come to my desk!','把椅子拉开一点，等对方自己决定坐不坐。再换个角色，试试婉拒。','Thank you!','谢谢你邀请我！'],
+  ['一支铅笔两个人','家人想画画，却忘了带笔。','You can use my pencil.','先问对方想不想借，再把铅笔横放在桌上。请对方用完后还给你。','Thanks! Here you are.','谢谢！还给你。'],
+  ['一起画彩虹','一人选一种颜色，合画一张小卡片。','What can you draw?','先听对方的主意。轮流添上一笔，最后说说最喜欢对方画的哪一部分。','I can draw a sun!','我会画太阳！']
+ ],[
+  ['厨房里的分工','请大人扮演厨师，孩子当小帮手。','Can I help?','让大人安排一件安全的小事。洗洗番茄，刀具、生鸡蛋和热锅都交给大人。','Wash the tomato, please.','请帮我洗一下西红柿。'],
+  ['你搅我数','拿一个空碗，假装打鸡蛋。','Your turn!','你搅三下，家人数到三。听到对方说准备好了，再换手。','I’m ready!','我准备好了！'],
+  ['今天我来问','晚饭前，先问一位家人想不想要米饭。','Would you like some rice?','听到回答再行动。对方说不要，就把饭勺放下。盛热饭请大人帮忙。','No, thank you.','不用了，谢谢！']
+ ]
 ];
 let game=null;
 const wins=p=>[1,2,4,8].filter(bit=>bit&p.played).length;
@@ -46,8 +55,8 @@ function gameRoute(bits){
 function gameMenu(i){
  const p=data.progress[i];
  $('app').innerHTML=`<div class="playhead"><h2>${ico('wand',30)}游戏屋</h2><button class="tool" data-do="wallet">${coin}每项首次完成 +2</button></div>
- <div class="book-pills" aria-label="选择绘本">${order.map(n=>`<a href="#games/${n}" class="${i===n?'chosen':''}" ${n===i?'aria-current="page"':''}><img src="${n===3?img(getCard(3,books[3].cover)):'./img/'+books[n].id+'.jpg'}" alt=""><span>${n===3?'VIP 购物篇':books[n].title}</span></a>`).join('')}</div>
- <section class="play-banner"><div class="mini-cub">${lion()}</div><div><h2>${books[i].title}</h2><p>收集四枚印章，点亮「${['暖心帮手','分享小厨师','倾听小伙伴','家庭好搭档'][i]}」勋章。</p></div><div class="stampcount">${wins(p)===4?ico('crown',32,true):ico('star',25,true)} ${wins(p)} / 4</div></section>
+ <div class="book-pills" aria-label="选择绘本">${order.map(n=>`<a href="#games/${n}" class="${i===n?'chosen':''}" ${n===i?'aria-current="page"':''}><img src="${n===VIP?img(getCard(VIP,books[VIP].cover)):'./img/'+books[n].id+'.jpg'}" alt=""><span>${n===VIP?'VIP 购物篇':books[n].title}</span></a>`).join('')}</div>
+ <section class="play-banner"><div class="mini-cub">${lion()}</div><div><h2>${books[i].title}</h2><p>收集四枚印章，点亮「${books[i].badge}」勋章。</p></div><div class="stampcount">${wins(p)===4?ico('crown',32,true):ico('star',25,true)} ${wins(p)} / 4</div></section>
  <div class="game-grid">${modes.map(([id,label,hint],n)=>`<a class="mode g${n}" href="#games/${i}/${id}">${gameIcon(n)}<div><h3>${label}</h3><p>${hint}</p><b>${p.played&(1<<n)?ico('check',17)+' 已完成 · 再玩一次':coin+' +2'}</b></div>${ico('right',22)}</a>`).join('')}</div>
  <div class="after-games"><button class="tool" data-do="open" data-v="${i}">${ico('book',19)}回到这本绘本</button><button class="tool" data-do="ask">${ico('paw',18)}问星宝</button></div>`
 }
@@ -122,7 +131,7 @@ function matchTap(side,n){
  drawRound()
 }
 function familyTask(){
- const g=game,t=kindness[g.i===3?0:g.i][g.sets[0][0]];
+ const g=game,t=kindness[g.i===VIP?0:g.i][g.sets[0][0]];
  return `<div class="mission"><div>${lion()}<h3>${t[0]}</h3></div>
  <p>${t[1]}</p><span>${g.role?'家人问':'你先说'}</span><strong>${t[2]}</strong>
  <p>${t[3]}</p><span>${g.role?'你可以说':'家人可以说'}</span><strong>${t[4]}</strong><small>${t[5]}</small></div>
@@ -134,11 +143,11 @@ function advance(){
  stopAudio();
  if(g.round+1<g.sets.length){g.round++;startRound();window.scrollTo(0,0);return}
  const p=data.progress[g.i],flag=1<<g.m,first=!(p.played&flag);
- g.finished=true;p.played=(p.played||0)|flag;save();head();
+ visitDay();g.finished=true;p.played=(p.played||0)|flag;save();head();
  const i=g.i;
  $('app').innerHTML=`<section class="win game-win">${lion()}<h2>${modes[g.m][1]}挑战成功！</h2>
  <h3>${first?'+2 枚星星币':'你又练习了一次！首次奖励已领取。'}</h3>
- <p class="tip">${books[i].title} · ${wins(p)===4?'获得「'+['暖心帮手','分享小厨师','倾听小伙伴','家庭好搭档'][i]+'」勋章':wins(p)+' / 4 枚印章'}</p>
+ <p class="tip">${books[i].title} · ${wins(p)===4?'获得「'+books[i].badge+'」勋章':wins(p)+' / 4 枚印章'}</p>
  <div class="actions"><a class="outline" href="#games/${i}">再玩一项</a><button class="primary" data-do="shop">给星宝换装</button></div></section>`;
  window.scrollTo(0,0)
 }

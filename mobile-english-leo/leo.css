@@ -121,3 +121,197 @@ h1, h2, h3,
   font-weight: 700;
   -webkit-text-stroke: 0;
 }
+
+/* 五本绘本、每周足迹与成长护照 */
+:root{--leaf:#137961;--mint:#e8f6ee}
+.nav a,.weekbar,.themerow,.themes,.level,.trail-link,.week-intro,.weekdays,.flag,.weekdays b,.pass-summary,.pass-stats,.passport,.later,.pass-top,.pass-actions,.cert-form{display:flex;align-items:center}
+.hero.new-hero{--tone:#ffefbc}
+.tone3:before{background:radial-gradient(ellipse at 6% 2%,#fff9dd 5%,transparent 53%),radial-gradient(ellipse at 26% 120%,#ffd287,transparent 52%)}
+.tone4:before{background:radial-gradient(ellipse at 3% 39%,#fff1d5 20%,transparent 60%),#ffd5a1}
+.new-hero .hero-photo{width:57%;mask-image:linear-gradient(90deg,transparent,#0003 8%,#000 30%)}
+.hero.new-hero .hero-info{margin-left:4.4%;width:50%}
+.hero.new-hero h1{font-size:clamp(29px,3.82vw,50px);letter-spacing:0;white-space:nowrap;-webkit-text-stroke:0;margin:14px 0 10px;line-height:1.18}
+.hero.new-hero.tone4 h1{font-size:clamp(26px,3.55vw,46px)}
+.new-hero h1 .rays{display:none}
+.hero.new-hero p{letter-spacing:0;font-size:clamp(15px,1.38vw,19px)}
+.hero .badge{color:#804015;background:#fff9e1;border:1px solid #efb14e66}
+.weekbar{margin:22px auto 0;padding:14px 23px;border:1px solid #f2e7d7;border-radius:22px;background:white;gap:16px;justify-content:space-between;box-shadow:var(--shadow)}
+.week-intro{gap:12px;flex:none}
+.week-intro b{font-size:18px}.week-intro small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.flag{height:45px;width:45px;background:var(--mint);justify-content:center;color:var(--leaf);border-radius:16px;flex:none;transform:rotate(-6deg)}
+.weekdays{justify-content:space-between;flex:1;max-width:500px;gap:6px}
+.weekdays>div{display:grid;justify-items:center;gap:3px;color:var(--muted);position:relative}
+.weekdays b{justify-content:center;color:#c6b4a1;background:#faf6f0;border-radius:50%;width:32px;height:32px}
+.weekdays small{font-size:12px;line-height:1.3}
+.weekdays .checked b{background:#fff0b4;color:#f79918}
+.weekdays .now b{box-shadow:0 0 0 1px white,0 0 0 3px #ed8b34}
+.weekdays .now small{color:#b65312;font-weight:bold}
+.trail-link,.level{gap:3px;color:var(--leaf);font-weight:600;font-size:15px}
+.trail-link{background:#e7f7ef;padding:11px 17px;border-radius:25px}
+.trail-link:hover{background:#d7f2e6}
+.themerow{justify-content:space-between;gap:8px;margin:0 0 21px}
+.themes{gap:7px}.themes button{font-size:15px;line-height:1.4;white-space:nowrap;padding:7px 16px;border-radius:30px;border:1px solid #ecdfd0;color:#79614c;background:#fff}
+.themes button[aria-pressed=true]{background:#198268;border-color:#198268;color:white}
+.themes button:hover{border-color:#3fa488}
+.weekbar+.section-title{margin:24px auto 16px}
+.fresh{position:absolute;top:14px;left:14px;padding:4px 11px 5px;color:#71320e;font-size:14px;background:#ffe185;font-weight:700;border-radius:8px;transform:rotate(-4deg)}
+.shelf .row h3{font:700 clamp(17px,1.65vw,21px)/1.45 var(--title);letter-spacing:0;-webkit-text-stroke:0}
+.shelf .sub{font:500 15px/1.55 round,var(--title)}
+.shelf .sub span+span{font-size:13px;color:#a95112}
+.shelf .pay{font-size:14px}
+.shelf .count{background:#2d1a0fc4}
+.shelf .cardtext{padding:14px 16px 17px}
+.shelf .row{gap:6px}
+.shelf .prog{height:5px;margin-top:11px}
+.read-extra{gap:10px 17px}
+.read-extra button[data-do=talk]{color:#b05224}
+.reading .stepbar{margin-block:15px}
+.reading .speak span{font-family:round,var(--title);font-weight:600}
+.reading .word{-webkit-text-stroke:0}
+.paired-talk .lion{width:93px;margin:auto}.paired-talk>div{text-align:left;margin-top:10px;border-radius:18px;padding:13px 17px;background:#fff0cf}
+.paired-talk>div+div{background:#e3f7ef}.paired-talk small{color:#84684d}.paired-talk b{display:block;font-size:22px}
+.passport{justify-content:space-between;gap:18px;padding:26px 34px;border-radius:28px;background:radial-gradient(ellipse at 4% 80%,#ffdd89,transparent 60%),linear-gradient(110deg,#ffefbd,#fff3d2);color:#664120;border:1px solid #ffe3a1}
+.pass-summary{gap:24px}.pass-mascot{width:116px;flex:none}
+.pass-title small{color:#a05f2a;font:bold 12px/1.2 Arial;letter-spacing:.13em}
+.pass-title h3{font-size:clamp(20px,2.2vw,30px);margin:8px 0}
+.pass-title p,.later p,.pass-top p{font-size:15px;color:#866048;line-height:1.6}
+.pass-stats{justify-content:space-evenly;width:46%;color:#805536}
+.pass-stats span{flex:1;text-align:center}.pass-stats span+span{border-left:1px solid #dbaf7177}
+.pass-stats b{display:block;font:800 35px/1.25 round,sans-serif;color:#a64c10;margin-bottom:6px}
+.pass-stats em{font:600 18px round,sans-serif;color:#987052}
+.later{gap:16px;background:white;border-radius:20px;padding:16px 23px;margin-top:17px;border:1px solid var(--line)}
+.later h3{font-size:20px;margin-bottom:2px;color:var(--leaf)}.later .flag{transform:none}
+.later>:last-child{margin-left:auto}.later p,.pass-top p{color:#816b5b}
+.explain{color:#786153;line-height:1.8;font-size:14px;padding:15px 5px 5px}
+.explain summary{color:#715b45;cursor:pointer;width:fit-content;font-size:15px;margin-bottom:7px}
+.explain[open]{max-width:850px}
+.pass-head.section-title{margin:20px 0}
+.pass-head h2{font-size:25px}
+.pass-head .littlebook{width:31px}
+.passbook{background:white;padding:18px 18px 21px;border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);text-align:center}
+.pass-top{gap:13px;text-align:left}.pass-top img{width:26%;border-radius:14px;aspect-ratio:1.15;object-fit:cover}
+.pass-top h3{font-size:18px;line-height:1.45}.pass-top p{font-size:14px;margin-top:4px}
+.passbook .stars{margin:10px auto 4px;max-width:none}
+.passbook .growth-game{margin:0 auto 12px}.passbook .stars .lit{color:#f3a21b}
+.pass-actions{gap:8px}
+.pass-actions>*{flex:1;min-height:42px;font-size:15px;padding:0 12px}
+.focus-picture{position:relative}
+.answer .targetspot{z-index:1;display:block;position:absolute;aspect-ratio:1;width:13%;height:auto;background:#ffde4533;margin:0}
+.memory .answer:disabled{opacity:1}
+.memory #feedback{margin-bottom:16px}
+.memory .answer:disabled:hover{transform:none}
+#review-next{margin-bottom:12px}
+.letter{text-align:left}
+.certificate{width:min(470px,95vw);padding:20px 24px}
+.certificate h2{margin:2px auto 16px;font-size:22px}
+#cert-paper{display:block;width:min(100%,50vh);height:auto;margin:auto;border-radius:17px}
+.cert-form{gap:12px;margin-top:17px}
+.cert-form input{flex:1;min-width:0;border:1px solid #ded2be;padding:10px 13px;border-radius:16px;background:white;font-size:16px}
+.cert-form .primary{padding:0 15px;min-height:42px}
+@media(max-width:1040px){
+ .weekdays{max-width:390px}
+ .shelf .cardtext{padding:12px}.shelf .pay{gap:0!important}
+ .pass-top{gap:8px}.pass-top p{font-size:12px}.pass-top h3{font-size:16px}
+ .passbook{padding:14px 12px 17px}
+ .passport{padding:24px}.pass-summary{gap:11px}.pass-mascot{width:90px}.pass-stats{font-size:14px}
+ .pass-stats b{font-size:30px}.pass-stats em{font-size:15px}
+}
+@media(max-width:840px){
+ .book-pass{grid-template-columns:1fr 1fr}
+ .flag{display:none}
+ .weekbar{padding:11px 16px;gap:10px}.week-intro b{font-size:16px}
+ .trail-link{font-size:14px;padding:8px 12px}
+ .weekdays{max-width:320px}.weekdays b{width:28px;height:28px}
+ .hero.new-hero h1,.hero.new-hero.tone4 h1{font-size:3.8vw}.hero.new-hero p{max-width:none;font-size:1.8vw}
+ .hero .jumbo{font-size:17px;height:44px;min-height:44px;margin-top:15px;padding:0 20px}
+ .pass-mascot{width:75px}
+}
+@media(max-width:700px){
+ .passport{display:block;padding:20px}.pass-stats{width:100%;margin:20px auto 0}
+ .pass-summary{gap:18px}.week-intro small{font-size:12px}
+ .themerow .level{display:none}.weekdays{max-width:270px}
+ .weekdays b{width:25px;height:25px}.weekdays svg{width:16px}
+}
+@media(max-width:620px){
+ .hero.new-hero{min-height:210px;aspect-ratio:1.64}
+ .hero.new-hero .hero-photo{width:63%;mask-image:linear-gradient(90deg,transparent,#0006 13%,#000 36%)}
+ .hero.new-hero .hero-photo img{object-position:52% 50%}
+ .hero.new-hero h1,.hero.new-hero.tone4 h1{white-space:normal;word-break:keep-all;max-width:5.4em;font-size:clamp(25px,7vw,40px);line-height:1.16;margin:8px 0}
+ .hero.new-hero.tone4 h1{font-size:clamp(22px,6.15vw,34px);max-width:6.5em}
+ .hero.new-hero p{font-size:13px;max-width:9.3em;line-height:1.4}
+ .hero .jumbo{height:36px;min-height:36px;font-size:15px;margin-top:12px;padding:0 15px}
+ .hero .badge{padding:3px 10px;font-size:12px}
+ .weekbar{margin-top:13px;border-radius:19px;padding:11px 15px 10px;display:grid;grid-template-columns:1fr auto;gap:9px}
+ .week-intro{grid-column:1;grid-row:1}.week-intro b{font-size:15px}.week-intro small{display:inline;font-size:11px;margin-left:7px;letter-spacing:-.4px}
+ .week-intro .flag{display:none}
+ .weekdays{grid-column:1/-1;grid-row:2;max-width:none;margin:0 5px}
+ .weekdays b{width:27px;height:27px}.weekdays small{font-size:11px}.weekdays>div{gap:4px}
+ .trail-link{grid-column:2;grid-row:1;background:none;padding:4px 0;font-size:13px;gap:1px}
+ .weekbar+.section-title{margin:19px 0 11px}
+ .themerow{margin-bottom:13px}.themes{justify-content:space-between;width:100%;gap:5px}
+ .themes button{font-size:13px;flex:1;padding:6px 0}.themes button:first-child{flex:1.4}
+ .shelf{gap:16px}.shelf .cardtext{padding:12px 16px 15px}.shelf .row h3{font-size:20px}
+ .shelf .cover{aspect-ratio:1.84}.shelf .cover img{object-position:center 46%}
+ .shelf .sub{font-size:14px;margin-top:3px}
+ .level{font-size:13px}.later{margin-top:13px;padding:14px;gap:9px;border-radius:16px}
+ .later h3{font-size:16px}.later p{font-size:12px}
+ .later>:last-child{font-size:14px;padding:0 13px;min-height:39px}
+ .pass-head h2{font-size:20px}.pass-head .littlebook{width:26px}
+ .pass-head.section-title{margin:14px 0 13px}
+ .book-pass{grid-template-columns:1fr;gap:14px}.passbook{padding:15px 17px 18px}
+ .pass-top{gap:14px}.pass-top img{aspect-ratio:1.4;width:28%}
+ .pass-top h3{font-size:18px}.pass-top p{font-size:13px}
+ .passbook .stars{margin:7px auto 3px}.passbook .growth-game{margin-bottom:6px;min-height:30px}
+ .pass-title small{font-size:10px}.pass-title h3{margin:3px 0}.pass-title p{font-size:13px}
+ .pass-stats{font-size:13px;margin-top:15px}.pass-stats b{margin-bottom:1px}
+ .explain{font-size:13px;padding:11px 2px 0}.explain summary{font-size:13px}.memory .grid{margin-top:4px}
+ .memory #feedback{margin:14px auto}.read-extra{gap:10px}.read-extra>*{font-size:14px}
+ .read-extra svg{width:16px}.certificate{padding:18px 15px}
+}
+@media(max-width:365px){
+ .week-intro small{display:none}.read-extra svg{display:none}
+ .hero.new-hero p{font-size:12px}.pass-summary{gap:9px}.pass-title h3{font-size:18px}.pass-mascot{width:67px}.pass-stats{font-size:12px}.shelf .row h3{font-size:17px}
+}
+
+/* The companion sits in the reading calendar so it never covers a control. */
+.weekbar .cub-button{width:67px;margin:-9px 0 -5px;flex:none}
+.weekbar .cub-button .ask-label{white-space:nowrap;margin:-11px auto 0;font-size:13px;padding:2px 8px}
+.weekbar .cub-button .speech{display:none}
+.weekbar .week-intro{margin-right:auto}
+.weekbar .trail-link{margin-left:auto;flex:none}
+@media(max-width:840px){
+ .weekbar .cub-button{width:56px}
+ .weekbar .cub-button .ask-label{font-size:12px;padding:2px 6px}
+ .week-intro small{display:none}
+}
+@media(max-width:620px){
+ .weekbar{grid-template-columns:56px 1fr auto;padding:11px 12px 11px 8px;column-gap:9px}
+ .weekbar .cub-button{grid-row:1/3;grid-column:1;margin:0;width:56px}
+ .weekbar .week-intro{grid-row:1;grid-column:2}
+ .weekbar .weekdays{grid-column:2/-1;margin:0 3px 0 1px}
+ .weekbar .weekdays b{width:24px;height:24px}
+ .weekbar .trail-link{grid-column:3;grid-row:1;font-size:13px}
+ .weekbar .week-intro small{display:inline;font-size:11px}
+ .readbox .stepbar{margin:10px 0}
+ .readbox .speak{padding:8px 10px}
+ .readbox .hint{margin:6px 0}
+ .readbox .dial{padding-top:7px}
+ .readbox .translate{margin:0 0 2px}
+ .readbox .page-actions button{min-height:44px}
+ .readbox .read-extra{margin-top:9px}
+}
+@media(max-width:407px){
+ .weekbar .week-intro small{font-size:0}
+ .weekbar .week-intro small::after{content:"不用连续";font-size:11px}
+}
+@media(max-width:365px){
+ .weekbar .week-intro small{display:none}
+ .weekbar .weekdays b{width:21px;height:21px}
+ .weekbar .weekdays svg{width:13px}
+}
+.hero{width:100%;min-width:0;max-width:100%}
+@media(max-width:365px){
+ .hero.new-hero.tone4 h1{font-size:20px}
+ .hero.new-hero .hero-photo{width:60%}
+ .hero.new-hero .hero-photo img{object-position:50% center}
+}

@@ -10,31 +10,55 @@ function trackEvent(name, params={}) {
   }
 }
 const books=[
- {id:'shopping',title:'超市大采购',en:'Let’s Go Shopping!',sub:'购物篇',desc:'推上购物车，找到牛奶、香蕉和面包！',cover:2},
- {id:'cooking',title:'一起做松饼',en:'Cooking',sub:'厨房篇 · 一起做松饼',desc:'跟着爸爸妈妈，做一份香喷喷的松饼！',cover:0},
- {id:'animals',title:'农场奇遇',en:'Animals',sub:'动物篇 · 农场奇遇',desc:'和小动物交朋友，听听它们的英文名字！',cover:5}
+ {id:'shopping',scene:'超市',badge:'暖心帮手',title:'超市大采购',en:'Let’s Go Shopping!',sub:'购物篇 · 超市大采购',desc:'推上购物车，找到牛奶、香蕉和面包！',cover:2},
+ {id:'cooking',scene:'厨房',badge:'分享小厨师',title:'一起做松饼',en:'Let’s Make Pancakes!',sub:'厨房篇 · 一起做松饼',desc:'跟着爸爸妈妈，做一份香喷喷的松饼！',cover:0},
+ {id:'animals',scene:'农场',badge:'倾听小伙伴',title:'农场奇遇',en:'On the Farm',sub:'动物篇 · 农场奇遇',desc:'和小动物交朋友，听听它们的英文名字！',cover:5},
+ {id:'school',scene:'校园',badge:'友爱小伙伴',title:'新同学，一起画吧！',en:'Let\'s Draw Together!',sub:'校园篇 · 新同学，一起画吧！',desc:'借出一支小铅笔，交到一个新朋友。',cover:5,fresh:true,headline:'新同学，<wbr>一起画吧！'},
+ {id:'tomato',scene:'厨房',badge:'贴心小帮厨',title:'西红柿炒鸡蛋上桌啦！',en:'Tomatoes and Eggs',sub:'厨房篇 · 西红柿炒鸡蛋上桌啦！',desc:'我洗番茄，爸爸掌勺，晚饭开动啦！',cover:4,fresh:true,headline:'西红柿炒鸡蛋<wbr>上桌啦！'}
 ];
-const order=[1,2,0],slides=[2,1,0],views=['','games','favorites','growth','shop'];
+// Only public books have 6-page card blocks. The private book always comes last.
+const VIP=books.length,order=[3,4,2,1,0],slides=order.slice(),views=['','games','favorites','growth','shop','review'];
+let scene='全部',review=null;
+const themes=['全部','校园','厨房','农场','超市'];
+
 const navbar=['绘本馆','游戏屋','收藏','成长','星星商店'];
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=c=>c.picture||'./media/'+c.key+'.jpg';
-const getCard=(i,j)=>i===3?books[3].scenes[j]:cards[i*6+j];
-const chapters=['厨房篇','动物篇','购物篇'];
+const getCard=(i,j)=>i===VIP?books[i].scenes[j]:cards[i*6+j];
+
 const icons=['home','wand','heart','paw','shop'];
-const init=()=>({progress:books.map(b=>({page:0,score:0,played:0,heard:Array(b.id==='family'?7:6).fill(0),fav:false})),last:2,started:false,owned:[],wearing:null,kid:null});
+const init=()=>({bookIds:books.map(b=>b.id),log:{days:[],words:{}},progress:books.map(b=>({page:0,score:0,played:0,heard:Array(b.id==='family'?7:6).fill(0),fav:false})),last:3,started:false,owned:[],wearing:null,kid:null});
 function localGet(k){try{return localStorage.getItem(k)}catch{return null}}
 function localPut(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{toast('浏览器未开启本地储存，关闭后进度会丢失。')}}
-function guest(){
-  const state=init();
-  try{
-    const old=JSON.parse(localGet('yaya-guest'));
-    if(old?.progress?.length===3)return {...old,kid:null};
-    books.forEach((b,i)=>{state.progress[i].page=Math.max(0,Math.min(5,Number(localGet('mobile-english-'+b.id+'-progress-six')??(i===0?[0,1,1,2,3,4,5][+localGet('mobile-english-shopping-progress')]:0))||0))});
-  }catch{}
-  return state;
+// Keep progress by stable book id. Import the previous three titles and the
+// fourth (VIP) slot without moving private progress into the new campus story.
+function migrate(old,family=false){
+ const fresh=init();
+ if(!Array.isArray(old?.progress))return fresh;
+ const ids=Array.isArray(old.bookIds)?old.bookIds:['shopping','cooking','animals',...(family&&old.progress.length===4?['family']:['school','tomato','family'])];
+ const d={...fresh,...old,bookIds:fresh.bookIds,kid:null};
+ d.progress=books.map((b,i)=>{
+  const p=old.progress[ids.indexOf(b.id)],empty=fresh.progress[i];
+  if(!Array.isArray(p?.heard))return empty;
+  return {...empty,...p,heard:empty.heard.map((_,j)=>(p.heard[j]||0)&3),page:Math.min(empty.heard.length-1,Math.max(0,p.page|0))};
+ });
+ const last=books.findIndex(b=>b.id===ids[old.last]);
+ d.last=last<0?3:last;
+ d.log={days:Array.isArray(old.log?.days)?old.log.days:[],words:old.log?.words||{}};
+ return d
 }
+function guest(){
+ const state=init();
+ try{
+  const old=JSON.parse(localGet('yaya-guest'));
+  if(old?.progress)return migrate(old);
+  books.forEach((b,i)=>{state.progress[i].page=Math.max(0,Math.min(5,Number(localGet('mobile-english-'+b.id+'-progress-six')??(i===0?[0,1,1,2,3,4,5][+localGet('mobile-english-shopping-progress')]:0))||0))});
+ }catch{}
+ return state;
+}
+
 let data=guest(),signed=false,version=0,pending=false,saving=false,filter=0,slide=0,ready=false;
-let active='',book=2,page=0,slow=localGet('slow')==='1',zh=localGet('zh')==='1',timer,installPrompt,quizSet,quizBusy=false;
+let homeMascot='',active='',book=2,page=0,slow=localGet('slow')==='1',zh=localGet('zh')==='1',timer,installPrompt,quizSet,quizBusy=false;
 let player,seq=0,automatic=false,rec,recordings={},recTimer,recRequest=0;
 const pages=p=>p.heard.filter(v=>v===3).length;
 const finished=p=>p.score===3;
@@ -42,12 +66,13 @@ const touched=p=>p.heard.some(Boolean);
 const coins=()=>income(data)-data.owned.length*5;
 const name=()=>signed?'小主角':'小探险家';
 const avatar=()=>ico('user',21);
-const lengthOf=i=>i===3?7:6;
+const lengthOf=i=>i===VIP?7:6;
 const allPages=()=>Array.from({length:lengthOf(book)},(_,j)=>j);
 const sound=(c,k)=>c.audio?c.audio[k]:'./media/'+c.key+'-'+k+'.mp3';
 const sticker=()=>data.wearing==null?'':'<span class="sticker">'+stickers[data.wearing]+'</span>';
 function toast(s){clearTimeout(timer);$('notice').textContent=s;$('notice').classList.add('on');timer=setTimeout(()=>$('notice').classList.remove('on'),3100)}
 function mix(to,from,carry){
+  mergeLog(to,from);
   for(let i=0;i<Math.min(to.progress.length,from.progress.length);i++){
     const a=to.progress[i],b=from.progress[i];
     a.heard=a.heard.map((v,j)=>v|b.heard[j]);a.score=Math.max(a.score,b.score);a.played=(a.played|b.played)&15;
@@ -83,7 +108,7 @@ async function sync(){
 window.addEventListener('online',sync);
 function head(){
   $('head').innerHTML=`<div class="wrap bar"><a href="#" class="brand"><img alt="" src="./img/book.svg"><span class="wordmark">leo<sup>™</sup></span><span class="brand-name">小狮星绘本馆</span></a>
-   <nav class="nav">${views.map((k,i)=>`<a href="#${k}" class="${(active==='reader'||active==='quiz'?'':active)===k?'selected':''}">${ico(icons[i],21,active===k&&i!==1&&i!==4)}${navbar[i]}</a>`).join('')}</nav>
+   <nav class="nav">${views.slice(0,navbar.length).map((k,i)=>`<a href="#${k}" class="${(active==='reader'||active==='quiz'?'':active)===k||(active==='review'&&k==='growth')?'selected':''}">${ico(icons[i],21,active===k&&i!==1&&i!==4)}${navbar[i]}</a>`).join('')}</nav>
    <div class="userzone"><button class="money" data-do="wallet" aria-label="星星币余额 ${coins()}">${coin}<b>${coins()}</b></button>
    ${signed?`<button class="vipbtn" data-do="vip">${ico('crown',19,true)} VIP<span> 绘本</span></button><button class="round account" data-do="account" aria-label="我的账号">${avatar()}</button>`:`<button class="login" data-do="login">${ico('user',19)}登录</button>`}</div>
   </div>`;
@@ -105,45 +130,51 @@ function go(i,n){
 }
 function hero(){
  const i=slides[slide],b=books[i],p=data.progress[i];
- return `<section class="hero tone${i}" aria-label="推荐绘本">
+ return `<section class="hero tone${i}${b.fresh?' new-hero':''}" aria-label="推荐绘本">
  <div class="hero-photo"><img src="${img(getCard(i,b.cover))}" alt="${b.title}" fetchpriority="high"></div>
- <div class="hero-info"><div class="badge">${ico('star',18,true)}${touched(p)&&!finished(p)?'继续学习':'今日推荐'}</div>
- <h1>${b.title}${rays}</h1><p>${b.desc}</p>
- <button class="primary jumbo" data-do="open" data-v="${i}"><span class="playicon">${ico('play',21)}</span>${finished(p)?'再读一遍':touched(p)?'继续点读':'开始点读'}</button></div>
+ <div class="hero-info"><div class="badge">${ico('star',16,true)}${b.fresh?'新书':'今日推荐'} · ${b.scene}篇</div>
+ <h1>${b.headline||b.title}${rays}</h1><p>${b.desc}</p>
+ <button class="primary jumbo" data-do="open" data-v="${i}"><span class="playicon">${ico('play',20)}</span>${finished(p)?'再读一遍':touched(p)?'继续点读':'开始点读'}</button></div>
  <div class="dots">${slides.map((s,n)=>`<button data-do="slide" data-v="${n}" aria-label="推荐 ${books[s].title}" aria-pressed="${n===slide}"></button>`).join('')}</div></section>`;
 }
 function card(i){
  const b=books[i],p=data.progress[i],done=pages(p);
  return `<article class="bookcard">
   <button class="card-main" data-do="open" data-v="${i}" aria-label="${b.en} ${b.sub}">
-  <div class="cover"><img alt="${b.sub}" src="${i===3?b.scenes[b.cover].picture:'./img/'+b.id+'.jpg'}"><span class="count">${ico('book',15)} ${lengthOf(i)} 页</span></div>
-  <div class="cardtext"><div class="row"><h3 lang="en">${b.en}</h3><span class="pay ${finished(p)?'paid':''}">${finished(p)?ico('check',16)+' 已完成':coin+' +10'}</span></div>
-  <div class="row sub"><span>${b.sub}</span><span>${finished(p)?'再读一遍':done===lengthOf(i)?'听音挑战':touched(p)?'继续学习':'开始学习'}</span></div>
-  <div class="prog"><i style="width:${done/lengthOf(i)*100}%"></i></div></div>
-  </button>
+  <div class="cover"><img alt="${b.title}" src="${i===VIP?b.scenes[b.cover].picture:'./img/'+b.id+'.jpg'}"><span class="count">${ico('book',15)} ${lengthOf(i)} 页 · ${lengthOf(i)} 词</span>${b.fresh?'<span class="fresh">新书</span>':''}</div>
+  <div class="cardtext"><div class="row"><h3>${b.title}</h3><span class="pay ${finished(p)?'paid':''}">${finished(p)?ico('check',17)+' 通关':coin+' +10'}</span></div>
+  <div class="row sub"><span lang="en">${b.en}</span><span>${finished(p)?'再读一遍':done===lengthOf(i)?'听音挑战':touched(p)?'继续学习':'开始学习'}</span></div>
+  <div class="prog"><i style="width:${done/lengthOf(i)*100}%"></i></div></div></button>
   <button class="round fav ${p.fav?'liked':''}" data-do="fav" data-v="${i}" aria-label="${p.fav?'取消收藏':'收藏'}${b.title}" aria-pressed="${p.fav}">${ico('heart',21,p.fav)}</button></article>`;
 }
 function bookshelf(){
  const fav=active==='favorites';
- const list=order.filter(i=>{const p=data.progress[i];return fav?p.fav:filter===0?i!==3:(filter===1?touched(p)&&!finished(p):finished(p))});
- $('app').innerHTML=`${fav?'':signed&&filter===0?vipPanel():hero()}<div class="section-title"><h2>${fav?ico('heart',30,true):littleBook}${fav?'我的收藏':'场景绘本'}</h2>
+ const list=order.filter(i=>{
+   const p=data.progress[i];
+   if(fav)return p.fav;
+   if(scene!=='全部'&&books[i].scene!==scene)return false;
+   return filter===0?i!==VIP:(filter===1?touched(p)&&!finished(p):finished(p))
+ });
+ $('app').innerHTML=`${fav?'':(signed&&filter===0?vipPanel():hero())+weekBar()}<div class="section-title"><h2>${fav?ico('heart',30,true):littleBook}${fav?'我的收藏':'场景绘本'}</h2>
  ${fav?'':`<div class="tabs">${['全部','学习中','已完成'].map((t,i)=>`<button data-do="filter" aria-pressed="${filter===i}" data-v="${i}">${t}</button>`).join('')}</div>`}</div>
- ${list.length?`<div class="grid">${list.map(card).join('')}</div>`:empty(fav?'点一下封面上的爱心，把喜欢的绘本放进来吧！':filter===2?'读完一本绘本，再通过听音挑战，就能点亮这里。':'你还没有读到一半的绘本，来挑一本吧！')}`;
+ ${fav?'':`<div class="themerow"><div class="themes" role="group" aria-label="按场景筛选">${themes.map(t=>`<button data-do="theme" data-v="${t}" aria-pressed="${scene===t}">${t==='全部'?'所有场景':t}</button>`).join('')}</div><button class="level" data-do="level">L1 · 英语启蒙 ${ico('right',14)}</button></div>`}
+ ${list.length?`<div class="grid shelf">${list.map(card).join('')}</div>`:empty(fav?'点一下封面上的爱心，把喜欢的绘本放进来吧！':filter===2?'这里还没有通关的绘本。听完每页，再来挑战听音找图吧。':'这里还没有正在学习的绘本，来挑一本吧！')}`;
 }
+
 function empty(s){return `<div class="empty"><img src="./img/book.svg" alt=""><p>${s}</p><button class="primary" data-do="all">去选绘本</button></div>`}
 function render(){
- stopEverything();game=null;
+ stopEverything();game=null;review=null;
  const bits=location.hash.slice(1).split('/'),i=books.findIndex(b=>b.id===bits[0]);
  active=views.includes(bits[0])?bits[0]:'';
  if(i!==-1){active=bits[1]==='listen'?'quiz':'reader';book=i;
   page=/^[1-7]$/.test(bits[1])&&Number(bits[1])<=lengthOf(i)?Number(bits[1])-1:data.progress[i].page;
-  if(active==='quiz'&&pages(data.progress[i])<lengthOf(i)){active='reader';page=data.progress[i].heard.findIndex(n=>n!==3)}
+  if(active==='quiz'&&pages(data.progress[i])<lengthOf(i)){active='reader';page=data.progress[i].heard.findIndex(n=>n!==3);history.replaceState(null,'','#'+books[i].id+'/'+(page+1))}
  }
  if($('modal').open)$('modal').close();
  head();
  document.body.dataset.view=active;
- companion();
- if(active==='games')gameRoute(bits);else if(active==='reader')reader();else if(active==='quiz')challenge();else if(active==='growth')growth();else if(active==='shop')storePage();else bookshelf();
+ companion();homeMascot=$('buddy').innerHTML;$('buddy').replaceChildren();
+ if(active==='review')beginReview();else if(active==='games')gameRoute(bits);else if(active==='reader')reader();else if(active==='quiz')challenge();else if(active==='growth')growth();else if(active==='shop')storePage();else bookshelf();
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',render);
@@ -199,10 +230,10 @@ async function signIn(e){
    if(n!==attempt||!$('modal').open)return;
    pass.value='';
    const old=data;
-   books.push({id:'family',en:'Let’s Go Shopping!',title:'我的购物篇',sub:'VIP · 家庭专属购物篇',...album});
-   order.push(3);
+   books.push({id:'family',en:'Let’s Go Shopping!',title:'我的购物篇',sub:'VIP · 家庭专属购物篇',badge:'家庭好搭档',scene:'超市',...album});
+   order.push(VIP);
    signed=true;familyStore=localKey;ticket=STATIC?'':code;version=me?.version||0;
-   data=me?.data||init();mix(data,old,!version);
+   data=migrate(me?.data,true);mix(data,old,!version);inheritPages();
    if(!version||old.started||old.progress.some(v=>v.fav||v.played))save();
    $('modal').close();filter=0;history.replaceState(null,'',location.pathname);render();
    toast('家庭绘本已解锁，欢迎回来！')
@@ -230,10 +261,10 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('pageshow',e=>{if(e.persisted&&signed)lock()});
 function vipPanel(){
- const p=data.progress[3];
- return `<section class="personal"><img alt="我的专属购物篇" src="${books[3].scenes[books[3].cover].picture}"><div><span class="vlabel">${ico('crown',20,true)} VIP · 家庭专属</span><h2>我的购物篇</h2><p>Let’s Go Shopping! · ${pages(p)} / 7 页</p></div>
- <button class="primary" data-do="open" data-v="3">${ico('play',19)}${touched(p)&&!finished(p)?'继续点读':'打开绘本'}</button>
- <button class="round ${p.fav?'liked':''}" aria-label="${p.fav?'取消收藏':'收藏'}家庭绘本" data-do="fav" data-v="3">${ico('heart',19,p.fav)}</button></section>`
+ const p=data.progress[VIP];
+ return `<section class="personal"><img alt="我的专属购物篇" src="${books[VIP].scenes[books[VIP].cover].picture}"><div><span class="vlabel">${ico('crown',20,true)} VIP · 家庭专属</span><h2>我的购物篇</h2><p>Let’s Go Shopping! · ${pages(p)} / 7 页</p></div>
+ <button class="primary" data-do="open" data-v="${VIP}">${ico('play',19)}${touched(p)&&!finished(p)?'继续点读':'打开绘本'}</button>
+ <button class="round ${p.fav?'liked':''}" aria-label="${p.fav?'取消收藏':'收藏'}家庭绘本" data-do="fav" data-v="${VIP}">${ico('heart',19,p.fav)}</button></section>`
 }
 function wallet(){
  popup('我的星星币',`<div class="balance">${coin}${coins()}</div><p>听完每页的单词和句子，再答对 3 道听音题，首次通关获得 10 枚。每本绘本的每种游戏首次完成再得 2 枚。</p>
@@ -276,8 +307,9 @@ function hear(k,done){
  if(rec)endRecording();
  speak(sound(c,k),$('listen'+k),()=>{
   const p=data.progress[i],was=p.heard[j];p.heard[j]|=1<<k;
+  if(p.heard[j]===3){schedule(i,j);visitDay();save()}
   if(was!==p.heard[j]){
-    save();updateReader();
+    if(p.heard[j]!==3)save();updateReader();
     if(p.heard[j]===3&&!automatic)toast(pages(p)===lengthOf(i)?'星星全部点亮，来听音挑战吧！':'点亮一颗星！')
   }
   if(done)done()
@@ -324,7 +356,7 @@ function reader(){
  <div class="row page-actions"><button class="soft" data-do="page" data-v="${page-1}" ${page===0?'disabled':''}>上一页</button>
  <button class="primary" data-do="page" data-v="${(page+1)%lengthOf(book)}">${page===lengthOf(book)-1?'再读一遍':'下一页'}</button></div>
  <button id="challenge" hidden class="primary wide green" data-do="challenge">${ico('star',19,true)} ${finished(p)?'再玩听音找图':'听音找图 · 赢 10 枚星星币'}</button>
- <div class="read-extra"><a href="#games/${book}">${ico('wand',18)}玩这本书</a><button data-do="ask">${ico('paw',18)}问问星宝</button></div>
+ <div class="read-extra">${c.talk?'<button data-do="talk">'+ico('heart',18)+'亲子接一句</button>':''}<a href="#games/${book}">${ico('wand',18)}玩这本书</a><button data-do="ask">${ico('paw',18)}问问星宝</button></div>
  </div></div></section>`;
  updateReader();dubUI()
 }
@@ -369,7 +401,7 @@ function quizQuestion(){
  const choices=shuffle([target,...shuffle(allPages().filter(n=>n!==target)).slice(0,2)]);
  $('app').innerHTML=`<div class="quiz"><div class="row"><button class="tool" data-do="backread">${ico('left')}返回绘本</button><b>${books[book].title} · ${quizIndex+1} / 3</b></div><h2>听一听，选出对应的图片</h2>
  <button class="primary" id="repeat" data-do="repeat">${ico('sound',25)}播放单词</button>
- <div class="grid">${choices.map((j,n)=>`<button class="answer" data-do="answer" data-v="${j}"><img src="${img(getCard(book,j))}" alt="选项 ${n+1}"><span>${String.fromCharCode(65+n)}</span></button>`).join('')}</div><p class="tip" id="feedback" role="status">选错也没关系，可以多听几次。</p></div>`;
+ <div class="grid">${choices.map((j,n)=>`<button class="answer" data-do="answer" data-v="${j}"><div class="focus-picture"><img src="${img(getCard(book,j))}" alt="选项 ${n+1}">${books[book].fresh?focusDot(getCard(book,j)):''}</div><span>${String.fromCharCode(65+n)}</span></button>`).join('')}</div><p class="tip" id="feedback" role="status">选错也没关系，可以多听几次。</p></div>`;
  repeatQuiz()
 }
 function repeatQuiz(){const c=getCard(book,quizSet[quizIndex]);speak(sound(c,0),$('repeat'),null,false,()=>trackEvent('challenge_audio_play',{book_id:books[book].id,content_text:c.word,question_number:quizIndex+1}))}
@@ -387,22 +419,199 @@ function answer(n,el){
   head();$('app').innerHTML=`<div class="win"><div class="medal">${coin}</div><h2>${name()}，挑战成功！</h2>
   <p class="tip">${books[book].title} · ${lengthOf(book)} 颗星已点亮</p>
   <h3>${first?'+10 枚星星币':'再次通关，星星币已在首次通关时领取'}</h3>
-  <div class="actions"><button class="outline" data-do="all">全部绘本</button><button class="primary" data-do="shop">给星宝换装</button></div></div>`
+  <p class="tip">隔天再来，听听还能认出哪些词。</p>
+  <div class="actions"><button class="outline" data-do="all">全部绘本</button><button class="primary" data-do="cert" data-v="${book}">${ico('gift',18)}领取成长证书</button></div><button class="quiet" data-do="shop">给星宝换装</button></div>`
  }
  },820)
 }
+// Practice dates are local calendar days, independent of DST and UTC midnight.
+function today(){
+ const t=new Date();
+ return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/86400000
+}
+function visitDay(){
+ const d=today();
+ if(!data.log.days.includes(d))data.log.days.push(d)
+}
+function lemma(c){return ({eggs:'egg',bananas:'banana',pancakes:'pancake'})[c.word]||c.word}
+function schedule(i,j){
+ if(i===VIP)return;
+ const c=getCard(i,j),key=lemma(c);
+ if(!data.log.words[key])data.log.words[key]={key:c.key,due:today()+1,level:0,recognized:false}
+}
+function inheritPages(){
+ let changed=false;
+ for(let i=0;i<VIP;i++)data.progress[i].heard.forEach((v,j)=>{
+  if(v===3&&!data.log.words[lemma(getCard(i,j))]){schedule(i,j);changed=true}
+ });
+ if(changed)save()
+}
+function mergeLog(to,from){
+ to.log.days=Array.from(new Set([...to.log.days,...from.log.days])).sort((a,b)=>a-b);
+ for(const [k,b] of Object.entries(from.log.words)){
+   const a=to.log.words[k];
+   if(!a){to.log.words[k]={...b};continue}
+   const latest=(b.last||0)>(a.last||0)?b:a;
+   to.log.words[k]={...latest,recognized:a.recognized||b.recognized}
+ }
+}
+function dueCards(){
+ const day=today();
+ return Object.values(data.log.words).filter(r=>r.due<=day&&cards.some(c=>c.key===r.key))
+  .sort((a,b)=>a.due-b.due||a.level-b.level).map(r=>cards.find(c=>c.key===r.key))
+}
+function weekBar(){
+ const day=today(),mon=day-(day+3)%7;
+ const days=Array.from({length:7},(_,k)=>mon+k),n=days.filter(d=>data.log.days.includes(d)).length;
+ const due=dueCards().length;
+ return `<section class="weekbar">${homeMascot}<a href="#growth" class="week-intro"><span><b>${n>=3?'本周已达标！':'这周读 3 天'}</b><small>已练 ${n} 天 · 不用连续</small></span></a>
+ <div class="weekdays" aria-label="本周记录">${days.map((d,k)=>{
+   const ok=data.log.days.includes(d);
+   return `<div class="${day===d?'now ':''}${ok?'checked':''}" aria-label="周${'一二三四五六日'[k]}${ok?' 已练习':''}"><b>${ico('star',19,ok)}</b><small>${d===day?'今':'一二三四五六日'[k]}</small></div>`
+ }).join('')}</div>
+ <a class="trail-link" href="#${due?'review':'growth'}">${due?'复习 '+Math.min(3,due)+' 词':'成长护照'}${ico('right',16)}</a></section>`
+}
+function explainLevel(){
+ popup('L1 · 英语启蒙',`<div class="letter"><p>适合刚开始接触英语的孩子。4–5 岁可以和家长看图听读，6–8 岁可以试着跟读、配音，再自己讲一遍。</p><p>每本公共绘本 6 页，每页 1 个重点词、1 个短句。听懂了，第二天再试试听音找图。</p><p>内容难度以剑桥少儿英语 Pre A1 Starters 常见情景为参考，也有少量拓展词。L1 是绘本馆自己的分级。</p></div><button class="primary wide" data-do="close">知道了</button>`)
+}
 function growth(){
  const count=data.progress.reduce((n,p)=>n+pages(p),0),earned=data.progress.filter(finished).length;
- $('app').innerHTML=`<div class="section-title"><h2>${ico('paw',29)}成长足迹</h2></div>
- <div class="stats"><div class="greet">${data.kid?avatar():'<img src="./img/book.svg" alt="">'}<h3>${name()}${sticker()}</h3></div>
- ${[[count+(signed?' / 25':' / 18'),'点亮的星星'],[earned+(signed?' / 4':' / 3'),'通关绘本'],[data.owned.length+' / 6','星宝装扮']].map(x=>`<div><strong>${x[0]}</strong>${x[1]}</div>`).join('')}</div>
- <div class="grid">${order.map(i=>{
- const p=data.progress[i],b=books[i];return `<section class="box"><h3>${b.title}</h3><div class="row stars">${p.heard.map((v,j)=>`<button data-do="jump" data-v="${i*6+j}" class="${v===3?'lit':''}" aria-label="第 ${j+1} 页">${ico('star',26,true)}</button>`).join('')}</div>
- <p class="tip">点读 ${pages(p)} / ${lengthOf(i)} 页 · 听音挑战 ${p.score} / 3</p>
- <a class="growth-game" href="#games/${i}">${wins(p)===4?ico('crown',20,true)+['暖心帮手','分享小厨师','倾听小伙伴','家庭好搭档'][i]:'游戏印章 '+wins(p)+' / 4'}${ico('right',16)}</a>
- <button class="soft wide" data-do="resume" data-v="${i}">${finished(p)?'重温绘本':pages(p)===lengthOf(i)?'听音找图':touched(p)?'继续点读':'开始学习'}</button></section>`}).join('')}</div>
- ${signed?`<button class="primary center" data-do="vip">${ico('crown')} VIP 专属绘本</button>`:'<p class="tip center">'+(STATIC?'学习进度保存在当前浏览器。':'访客进度保存在本设备，登录后可同步进度。')+'</p>'}`
+ const words=Object.values(data.log.words),later=words.filter(r=>r.recognized).length,due=dueCards().length;
+ const total=new Set(cards.map(lemma)).size;
+ const todo=order.find(i=>!finished(data.progress[i]))??data.last;
+ $('app').innerHTML=`<div class="section-title"><h2>${ico('paw',28,true)}成长护照</h2><button class="level" data-do="level">L1 · 英语启蒙 ${ico('right',14)}</button></div>
+ <div class="passport"><div class="pass-summary"><div class="pass-mascot">${lion()}</div><div class="pass-title"><small>LEO · READING PASSPORT</small><h3>${data.log.days.includes(today())?'今天的星星亮啦！':'今天也读一小页吧！'}</h3><p>累计练习 ${data.log.days.length} 天　·　点亮 ${count} 页</p></div></div>
+ <div class="pass-stats"><span><b>${earned}<em> / ${books.length}</em></b>通关绘本</span><span><b>${words.length}<em> / ${total}</em></b>点读过的词</span><span><b>${later}</b>隔天认出过</span></div></div>
+ <section class="later"><span class="flag">${ico('reset',24)}</span><div><h3>${due?'今天有 '+due+' 个词等你来认':'隔天再认一认'}</h3><p>${due?'听单词，找图片。一次最多 3 个词。':!words.length?'听完一页的词和句子，明天就有小挑战。':'今天没有待复习的词啦。到期后星宝会在这里等你。'}</p></div>
+ ${due?'<a class="primary" href="#review">开始复习</a>':`<button class="soft" data-do="resume" data-v="${todo}">去读绘本</button>`}</section>
+ <details class="explain"><summary>星星和单词怎么数？</summary>听完单词和句子点亮一页。公共绘本中重复的词、同一词的单复数只算一次。后续日期的听音找图首次选对，才计入「隔天认出过」。答错也能继续，明天再来试。每次答对后，依次间隔 3、7、14 天复习。<br>从本次升级起，每天听完一页中的单词和句子、完成一项游戏或回答复习题，任选一项就计一天。已有的阅读进度保留，过去的练习日期不补算。</details>
+ <div class="section-title pass-head"><h2>${littleBook}我的绘本证书</h2><button class="level" data-do="samplecert">看样张 ${ico('right',15)}</button></div>
+ <div class="grid book-pass">${order.map(i=>{
+ const p=data.progress[i],b=books[i],done=finished(p);
+ return `<section class="box passbook">
+ <div class="pass-top"><img src="./img/${i===VIP?'shopping':b.id}.jpg" alt=""><div><h3>${b.title}</h3><p>点读 ${pages(p)}/${lengthOf(i)} 页 · 听音 ${p.score}/3</p></div></div>
+ <div class="row stars">${p.heard.map((v,j)=>`<button data-do="jump" data-v="${i},${j}" class="${v===3?'lit':''}" aria-label="第 ${j+1} 页">${ico('star',26,true)}</button>`).join('')}</div>
+ <a class="growth-game" href="#games/${i}">${wins(p)===4?ico('crown',20,true)+b.badge:'游戏印章 '+wins(p)+' / 4'}${ico('right',16)}</a>
+ <div class="pass-actions">${done?`<button class="primary" data-do="cert" data-v="${i}">${ico('gift',18)} 领取证书</button>`:''}
+ <button class="soft" data-do="resume" data-v="${i}">${done?'再读一遍':pages(p)===lengthOf(i)?'听音找图':touched(p)?'继续点读':'开始学习'}</button></div></section>`}).join('')}</div>
+ <p class="tip center">进度保存在当前浏览器。证书记录绘本活动，不代表考试等级。</p>`
 }
+function beginReview(){
+ const set=dueCards().slice(0,3);
+ if(!set.length){$('app').innerHTML=`<section class="win"><h2>今天没有待复习的词</h2><p class="tip">听完一页的单词和句子，下一天再来试试。</p><a class="primary" href="#growth">回成长护照</a></section>`;return}
+ review={set,n:0,right:[],later:[],locked:false};reviewQuestion()
+}
+function focusDot(c){
+ const [x,y]=c.spot;
+ return x?`<span class="targetspot" style="left:${x}%;top:${y}%"></span>`:''
+}
+function reviewQuestion(){
+ const r=review,c=r.set[r.n];
+ r.locked=false;r.heard=false;
+ const others=shuffle(cards.filter(t=>t!==c&&t.key.split('-')[0]===c.key.split('-')[0])).slice(0,2);
+ r.choices=shuffle([c,...others]);
+ $('app').innerHTML=`<div class="quiz memory"><div class="row"><a class="tool" href="#growth">${ico('left')}成长护照</a><b>隔天复习 · ${r.n+1} / ${r.set.length}</b></div><h2>听到的是哪一张？</h2>
+ <button class="primary" id="repeat" data-do="reviewaudio">${ico('sound',24)}播放单词</button>
+ <div class="grid">${r.choices.map((t,n)=>`<button class="answer" disabled data-do="reviewpick" data-v="${n}"><div class="focus-picture"><img src="${img(t)}" alt="选项 ${n+1}">${focusDot(t)}</div><span>${String.fromCharCode(65+n)}</span></button>`).join('')}</div><p id="feedback" class="tip" role="status">先听单词，再看图里的小圆圈。</p><button class="primary" hidden id="review-next" data-do="reviewnext">${r.n===r.set.length-1?'看结果':'下一个词'}</button></div>`;
+ reviewAudio()
+}
+function reviewAudio(){
+ const r=review;if(!r||active!=='review')return;
+ speak(sound(r.set[r.n],0),$('repeat'),()=>{if(!r.locked){r.heard=true;document.querySelectorAll('.memory .answer').forEach(el=>el.disabled=false)}})
+}
+function pickReview(n,el){
+ const r=review;if(!r||r.locked||!r.heard)return;
+ const c=r.set[r.n],ok=r.choices[n]===c,t=data.log.words[lemma(c)],day=today();
+ r.locked=true;visitDay();t.last=day;t.level=ok?Math.min(3,t.level+1):0;
+ t.due=day+[1,3,7,14][t.level];if(ok)t.recognized=true;save();
+ r[ok?'right':'later'].push(c.word);
+ document.querySelectorAll('.memory .answer').forEach((b,j)=>{b.disabled=true;if(r.choices[j]===c)b.classList.add('correct')});
+ if(!ok)el.classList.add('wrong');
+ $('feedback').textContent=(ok?'你认出来了！':'看看绿色的图，明天再试。')+' '+c.word+' · '+c.zh[0];
+ $('review-next').hidden=false;
+ speak(sound(c,1))
+}
+function nextReview(){
+ const r=review;if(!r?.locked)return;
+ stopAudio();
+ if(++r.n<r.set.length){reviewQuestion();return}
+ $('app').innerHTML=`<section class="win game-win">${lion()}<h2>又回来练习啦！</h2>
+ <h3>这次听音，第一次就选对 ${r.right.length} / ${r.set.length} 个</h3>
+ ${r.right.length?`<p class="tip">今天认出了　${r.right.join(' · ')}</p>`:''}
+ ${r.later.length?`<p class="tip">明天再试试　${r.later.join(' · ')}</p>`:''}
+ <div class="actions"><a class="outline" href="#growth">成长护照</a>${dueCards().length?'<button class="primary" data-do="morewords">再来一轮</button>':'<a class="primary" href="#">回绘本馆</a>'}</div></section>`;
+ review=null;window.scrollTo(0,0)
+}
+function talk(){
+ const [cue,q,a]=getCard(book,page).talk;
+ popup('亲子接一句',`<div class="paired-talk">${lion()}<p>${cue}</p><div><small>家长先问</small><b lang="en">${q}</b></div><div><small>孩子可以说</small><b lang="en">${a}</b></div></div>
+ <a href="#games/${book}/family" class="primary wide">再玩一张亲子行动卡</a>`)
+}
+
+// A local keepsake. Neither private illustrations nor nicknames leave the page.
+async function certificate(i,sample=false){
+ if(!books[i]||(!sample&&!finished(data.progress[i])))return;
+ const b=books[i];
+ popup(sample?'成长证书样张':'我的成长证书',`<canvas width="1080" height="1350" id="cert-paper" role="img" aria-label="${b.title}绘本成长证书"></canvas>
+ ${sample?'<p class="local-info">听完一本书的每页单词和句子，再答对 3 道听音题，就能领取自己的证书。</p><button class="primary wide" data-do="close">知道了</button>':'<div class="cert-form"><input id="kidlabel" aria-label="证书昵称" maxlength="10" autocomplete="off" placeholder="昵称（可不填）"><button type="button" class="primary" disabled id="save-cert">'+ico('download',17)+'保存图片</button></div><p class="local-info">只用昵称就好，关闭后不会保留。请勿填写真实姓名。</p>'}`,'certificate');
+ const canvas=$('cert-paper'),ctx=canvas.getContext('2d'),field=$('kidlabel'),download=$('save-cert');
+ const pic=new Image(),cub=new Image();
+ pic.src='./img/'+(i===VIP?'shopping':b.id)+'.jpg';
+ const art=lion(5).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="248" height="310" ');
+ cub.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art);
+ await Promise.allSettled([document.fonts.ready,pic.decode(),cub.decode()]);
+ if($('cert-paper')!==canvas)return;
+ const dark='#432d25',rust='#a85024',gold='#ffb329',jade='#177a69',cream='#fff9e9',day=new Date();
+ const caption=day.getFullYear()+' 年 '+(day.getMonth()+1)+' 月 '+day.getDate()+' 日';
+ const list=Array.from({length:lengthOf(i)},(_,n)=>getCard(i,n).word);
+ const box=(x,y,w,h,r,color,stroke,lw=1)=>{
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+  if(color){ctx.fillStyle=color;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}
+ };
+ const type=(s,x,y,size,fill,weight=700,width=930)=>{
+  ctx.fillStyle=fill;ctx.font=weight+' '+size+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y,width)
+ };
+ function starAt(x,y,r,fill){
+  ctx.save();ctx.translate(x,y);ctx.beginPath();
+  for(let j=0;j<10;j++){
+   const a=j*Math.PI/5-Math.PI/2;
+   ctx.lineTo(Math.cos(a)*r*(j%2?.52:1),Math.sin(a)*r*(j%2?.52:1))
+  }
+  ctx.closePath();ctx.lineJoin='round';ctx.lineWidth=r/6;ctx.strokeStyle=fill;ctx.stroke();ctx.fillStyle=fill;ctx.fill();ctx.restore();
+ }
+ function draw(){
+  ctx.fillStyle='#ffcf60';ctx.fillRect(0,0,1080,1350);
+  box(26,26,1028,1298,54,cream);
+  ctx.setLineDash([6,12]);box(48,48,984,1254,41,null,'#e8b75a',3);ctx.setLineDash([]);
+  type('leo    小狮星绘本馆',540,119,38,jade,800);
+  type('绘本成长证书',540,226,87,dark,900);
+  type('S T O R Y B O O K     A C H I E V E M E N T',540,304,24,rust,800);
+  for(const [x,y,r,c] of [[142,214,35,gold],[195,132,15,'#ee7443'],[910,145,21,'#66bdb5'],[952,224,30,gold],[138,588,19,'#68b7af'],[946,633,15,gold]])starAt(x,y,r,c);
+  ctx.save();box(155,359,770,386,52,'#ffefd1','#fff',16);ctx.clip();
+  if(pic.naturalWidth){const h=770*pic.naturalHeight/pic.naturalWidth;ctx.drawImage(pic,155,359-(h-386)*.37,770,h)}
+  ctx.restore();box(155,359,770,386,52,null,'#ffcf82',4);
+  if(cub.naturalWidth)ctx.drawImage(cub,759,525,238,284);
+  if(sample){ctx.save();ctx.translate(172,392);ctx.rotate(-.14);box(-79,-35,165,70,15,'#ffecbc','#d66c36',3);type('样 张',4,0,36,rust,800);ctx.restore()}
+  type(sample?'小星星':field.value.trim()||'小小探险家',540,830,63,jade,800,820);
+  type('完成了《'+b.title+'》',540,925,45,dark,800,905);
+  type('点亮 '+lengthOf(i)+' 页    ·    听音找图答对 3 题',540,996,35,rust,500);
+  box(96,1055,888,91,36,'#ffedc2');
+  type(list.join('   ·   '),540,1100,34,dark,700,820);
+  for(let j=0;j<5;j++)starAt(435+52*j,1194,j===2?24:17,gold);
+  type('leo 领导力学院    ·    '+(sample?'绘本馆活动纪念':'生成于 '+caption),540,1253,26,'#7b614c',500)
+ }
+ draw();
+ if(sample)return;
+ field.oninput=draw;
+ download.disabled=false;
+ download.onclick=()=>{
+  draw();const a=document.createElement('a');
+  a.href=canvas.toDataURL('image/png');a.download='leo-'+b.id+'-certificate.png';
+  document.body.append(a);a.click();a.remove()
+ }
+}
+
 const stickerNames=['彩虹桥','小火箭','甜草莓','小恐龙','蓝鲸','星光皇冠'];
 function storePage(){
  $('app').innerHTML=`<div class="section-title"><h2>${ico('shop',30)}星星商店</h2><button class="tool" data-do="wallet">怎么赚星星币？</button></div>
@@ -442,7 +651,7 @@ function install(){
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 window.addEventListener('appinstalled',()=>{trackEvent('pwa_installed',{page_path:location.pathname});installPrompt=null;toast('leo 小狮星绘本馆已安装')});
 function selectSlide(n){
- slide=(n+3)%3;
+ slide=(n+slides.length)%slides.length;
  const el=document.querySelector('.hero');if(el)el.outerHTML=hero()
 }
 let swipe;
@@ -456,7 +665,7 @@ document.addEventListener('click',e=>{
  if(rec&&act!=='record')endRecording();
  if(active==='reader'&&!['auto','slow','zh'].includes(act)){toggleAutoplay(false);stopAudio()}
  switch(act){
-  case 'all':modal.close();filter=0;if(location.hash)location.hash='';else render();break;
+  case 'all':modal.close();filter=0;scene='全部';if(location.hash)location.hash='';else render();break;
   case 'close':modal.close();break;
   case 'ask':ask();break;
   case 'prompt':giveReply(v);break;
@@ -469,11 +678,20 @@ document.addEventListener('click',e=>{
   case 'shop':modal.close();location.hash='shop';break;
   case 'slide':selectSlide(n);break;
   case 'filter':filter=n;bookshelf();break;
+  case 'theme':scene=v;bookshelf();break;
+  case 'level':explainLevel();break;
+  case 'cert':certificate(n);break;
+  case 'samplecert':certificate(3,true);break;
+  case 'reviewaudio':reviewAudio();break;
+  case 'reviewpick':pickReview(n,el);break;
+  case 'reviewnext':nextReview();break;
+  case 'morewords':beginReview();break;
+  case 'talk':talk();break;
   case 'fav':{
     const p=data.progress[n];p.fav=!p.fav;save();bookshelf();toast(p.fav?'已加入我的收藏':'已取消收藏');break
   }
   case 'open':openBook(n,finished(data.progress[n]));break;
-  case 'jump':go(n>=18?3:Math.floor(n/6),n>=18?n-18:n%6);break;
+  case 'jump':go(...v.split(',').map(Number));break;
   case 'resume':{const p=data.progress[n];if(pages(p)===lengthOf(n)&&!finished(p))location.hash=books[n].id+'/listen';else go(n,Math.max(0,p.heard.findIndex(j=>j!==3)));break}
   case 'page':if(n>=0&&n<lengthOf(book))go(book,n);break;
   case 'backread':openBook(book);break;
@@ -490,7 +708,7 @@ document.addEventListener('click',e=>{
   case 'answer':answer(n,el);break;
   case 'buy':buy(n);break;
   case 'confirmbuy':if(coins()>=5&&!data.owned.includes(n)){data.owned.push(n);data.wearing=n;save();modal.close();render();toast('换装成功！回到绘本馆看看星宝吧。')}break;
-  case 'vip':modal.close();if(signed)openBook(3,finished(data.progress[3]));break;
+  case 'vip':modal.close();if(signed)openBook(VIP,finished(data.progress[VIP]));break;
   case 'see':{const a=$('pass');a.type=a.type==='password'?'text':'password';el.setAttribute('aria-label',a.type==='password'?'显示密码':'隐藏密码');break}
   case 'lock':lock();break;
   case 'savepic':savePicture();break;
@@ -507,5 +725,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'&&page<lengthOf(book)-1)go(book,page+1)
 });
 if(location.search.includes('locked=1'))history.replaceState(null,'',location.pathname);
+inheritPages();
 render();
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js').catch(()=>{});
