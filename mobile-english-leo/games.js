@@ -48,6 +48,7 @@ function gameRoute(bits){
  const m=modes.findIndex(g=>g[0]===bits[2]);
  game={i,m,round:0,done:false};
  if(m<0)return gameMenu(i);
+ if(!Story.full(i)){active='story-shop';return Story.detail(books[i].id)}
  const pages=shuffle(Array.from({length:lengthOf(i)},(_,n)=>n));
  game.sets=m===1?[pages.slice(0,3),pages.slice(3)]:m===3?[[Math.floor(Math.random()*3)]]:pages.slice(0,3).map(n=>[n]);
  startRound()
@@ -57,7 +58,7 @@ function gameMenu(i){
  $('app').innerHTML=`<div class="playhead"><h2>${ico('wand',30)}游戏屋</h2><button class="tool" data-do="wallet">${coin}每项首次完成 +2</button></div>
  <div class="book-pills" aria-label="选择绘本">${order.map(n=>`<a href="#games/${n}" class="${i===n?'chosen':''}" ${n===i?'aria-current="page"':''}><img src="${n===VIP?img(getCard(VIP,books[VIP].cover)):'./img/'+books[n].id+'.jpg'}" alt=""><span>${n===VIP?'VIP 购物篇':books[n].title}</span></a>`).join('')}</div>
  <section class="play-banner"><div class="mini-cub">${lion()}</div><div><h2>${books[i].title}</h2><p>收集四枚印章，点亮「${books[i].badge}」游戏纪念章。</p></div><div class="stampcount">${wins(p)===4?ico('crown',32,true):ico('star',25,true)} ${wins(p)} / 4</div></section>
- <div class="game-grid">${modes.map(([id,label,hint],n)=>`<a class="mode g${n}" href="#games/${i}/${id}">${gameIcon(n)}<div><h3>${label}</h3><p>${hint}</p><b>${p.played&(1<<n)?ico('check',17)+' 已完成 · 再玩一次':coin+' +2'}</b></div>${ico('right',22)}</a>`).join('')}</div>
+ ${!Story.full(i)?Story.gameLock(i):""}<div class="game-grid">${modes.map(([id,label,hint],n)=>`<a class="mode g${n}" href="#games/${i}/${id}">${gameIcon(n)}<div><h3>${label}</h3><p>${hint}</p><b>${p.played&(1<<n)?ico('check',17)+' 已完成 · 再玩一次':coin+' +2'}</b></div>${ico('right',22)}</a>`).join('')}</div>
  <div class="after-games"><button class="tool" data-do="open" data-v="${i}">${ico('book',19)}回到这本绘本</button><button class="tool" data-do="ask">${ico('paw',18)}问星宝</button></div>`
 }
 function startRound(){

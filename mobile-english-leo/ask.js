@@ -44,7 +44,7 @@ function respond(q){
  for(const i of new Set([b,...order])){
   if(!books[i])continue;
   for(let j=0;j<lengthOf(i);j++){
-    const c=getCard(i,j),word=c.word.toLowerCase(),cn=c.zh[0],sentence=c.line.toLowerCase().replace(/[.!]/g,'');
+    const c=getCard(i,j);if(c.locked)continue;const word=c.word.toLowerCase(),cn=c.zh[0],sentence=c.line.toLowerCase().replace(/[.!]/g,'');
     let score=a.includes(sentence)||a.includes(c.zh[1].replace(/[。！]/g,''))?50:new RegExp('\\b'+word+'\\b').test(a)?15:a.includes(cn)?cn.length+4:0;
     if(i===b&&score)score+=.5;
     if(score)matches.push({i,j,score})
